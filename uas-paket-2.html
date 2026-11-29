@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UAS Paket 2 - Prediksi Soal Matematika Kelas 4 | VisualMath.Lim</title>
+<style>
+:root{--navy:#022050;--cyan:#00d6d8;--yel:#ffd300;--bg:#f2f8fb;--card:#fff;--tx:#15233d;--bd:#d5e3ec}
+@media(prefers-color-scheme:dark){:root{--bg:#07142e;--card:#0d2147;--tx:#e8f1fb;--bd:#1d3a6b}}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}
+header{background:var(--navy);color:#fff;border-bottom:5px solid var(--yel)}
+.hd{max-width:920px;margin:auto;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hd img{height:68px;width:auto}
+.hd h1{margin:0;font-size:1.25rem;color:var(--cyan)}
+.pita{display:inline-block;background:var(--yel);color:var(--navy);font-weight:800;font-size:.75rem;padding:2px 12px;border-radius:4px;margin-top:4px}
+nav{margin-left:auto}
+nav a{background:var(--cyan);color:var(--navy);font-weight:700;text-decoration:none;padding:8px 18px;border-radius:20px;display:inline-block}
+nav a:hover{background:var(--yel)}
+main{max-width:920px;margin:auto;padding:16px}
+.ttl{background:var(--card);border:1px solid var(--bd);border-left:6px solid var(--yel);border-radius:10px;padding:14px 18px}
+.ttl h2{margin:0 0 6px;color:var(--navy)}
+@media(prefers-color-scheme:dark){.ttl h2{color:var(--yel)}}
+.status-bar{position:sticky;top:8px;z-index:20;background:var(--navy);color:#fff;border:2px solid var(--yel);border-radius:12px;padding:10px 16px;margin:16px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 6px 18px rgba(2,32,80,.2)}
+.timer-box{background:rgba(255,211,0,.15);border:1px solid var(--yel);color:var(--yel);font-weight:800;font-size:1.05rem;padding:6px 14px;border-radius:8px;font-variant-numeric:tabular-nums}
+.timer-box.warn{background:rgba(220,38,38,.25);border-color:#f87171;color:#fecaca}
+.prog-txt{font-size:.92rem;font-weight:600}
+.btn-finish{background:var(--yel);color:var(--navy);font-weight:800;border:none;padding:8px 16px;border-radius:20px;cursor:pointer;font-size:.9rem}
+.btn-finish:hover{background:var(--cyan)}
+.alert-box{background:rgba(255,211,0,.22);border:2px solid var(--yel);color:var(--tx);padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:.92rem;display:none}
+.alert-box.show{display:block}
+h3.sec{background:var(--navy);color:var(--yel);padding:8px 16px;border-radius:8px;margin:26px 0 12px}
+.q{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:16px}
+.no{display:inline-block;background:var(--navy);color:var(--yel);font-weight:800;border-radius:6px;padding:0 10px;margin-right:6px}
+.q-body{display:inline}
+.pattern-box{background:rgba(0,214,216,.1);border:1px dashed var(--cyan);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:1.15rem;letter-spacing:2px;font-weight:700;text-align:center}
+.o{display:block;width:100%;text-align:left;margin:6px 0;padding:8px 12px;border:2px solid var(--bd);border-radius:8px;background:transparent;color:inherit;font:inherit;cursor:pointer;transition:.15s}
+.o:hover:not(:disabled){border-color:var(--cyan)}
+.o.sel{border-color:var(--navy);background:rgba(0,214,216,.18);font-weight:700}
+.o.ok{background:#16a34a;color:#fff;border-color:#16a34a}
+.o.no2{background:#dc2626;color:#fff;border-color:#dc2626}
+.lock-note{margin-top:10px;font-size:.88rem;color:#64748b;font-style:italic}
+@media(prefers-color-scheme:dark){.lock-note{color:#94a3b8}}
+details.bahas{margin-top:10px;display:none}
+details.bahas.open-allowed{display:block}
+summary{cursor:pointer;font-weight:700;color:var(--navy);background:var(--yel);display:inline-block;padding:5px 14px;border-radius:18px}
+ol.s{list-style:none;padding:0;margin:12px 0 0;counter-reset:s}
+ol.s li{counter-increment:s;position:relative;padding:8px 10px 8px 46px;margin-bottom:8px;background:rgba(0,214,216,.1);border-radius:8px}
+ol.s li:before{content:counter(s);position:absolute;left:10px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--cyan);color:var(--navy);font-weight:800;text-align:center;line-height:26px}
+.m{display:block;margin-top:3px;font-family:Cambria,Georgia,serif;font-size:1.05rem}
+.ans{background:var(--navy);color:var(--yel);padding:8px 12px;border-radius:8px;font-weight:700;margin-top:8px}
+.f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
+.f i{font-style:normal;border-bottom:1.5px solid currentColor;padding:0 3px}
+.f b{font-weight:600;padding:0 3px}
+footer{text-align:center;padding:20px;color:var(--cyan);background:var(--navy);margin-top:36px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <img src="logo.png" alt="Logo VisualMath.Lim">
+    <div>
+      <h1>VisualMath.Lim - Ruang Belajar Kelas 4</h1>
+      <span class="pita">BIMBINGAN BELAJAR - MATH MASTERY</span>
+    </div>
+    <nav><a href="index.html">🏠 Home</a></nav>
+  </div>
+</header>
+
+<main>
+  <div class="ttl">
+    <h2>Prediksi UAS - Paket 2 (Matematika Kelas 4)</h2>
+    Kelas IV (Empat) • Pilihan Ganda (30 Soal) • Bab 1 Bilangan Cacah sampai 10.000, Bab 2 Pecahan, Bab 3 Pola Gambar &amp; Pola Bilangan • Waktu <b>60 menit</b>.<br>
+    Kerjakan seluruh soal terlebih dahulu. <b>Pembahasan baru terbuka setelah semua soal terjawab dan kamu menekan tombol Selesai</b> (atau waktu 60 menit habis).
+  </div>
+
+  <div class="status-bar" id="statusBar">
+    <div class="timer-box" id="timerBox">⏱️ Sisa Waktu: 60:00</div>
+    <div class="prog-txt" id="progTxt">Terjawab: 0 / 30 soal</div>
+    <button type="button" class="btn-finish" id="btnFinish">Selesaikan &amp; Buka Pembahasan</button>
+  </div>
+
+  <div class="alert-box" id="alertBox"></div>
+
+  <h3 class="sec">PILIHAN GANDA (30 Soal)</h3>
+  <div id="pg"></div>
+</main>
+
+<footer>© Bimbel VisualMath.Lim – Math Mastery</footer>
+
+<script>
+const F = s => s.replace(/\{([^|{}]+)\|([^|{}]+)\}/g, (_, a, b) =>
+  `<span class="f"><i>${a}</i><b>${b}</b></span>`
+);
+
+const PG = [
+  ["Bilangan 7.362 dibaca ...", ["tujuh ribu tiga ratus dua puluh enam", "tujuh ribu tiga ratus enam puluh dua", "tujuh ribu enam ratus tiga puluh dua", "tujuh ratus tiga ribu enam puluh dua"], 1,
+    ["Uraikan nilai tempat::7 ribuan = 7.000; 3 ratusan = 300; 6 puluhan = 60; 2 satuan = 2", "Gabungkan bacaan::tujuh ribu tiga ratus enam puluh dua"]],
+  ["Bilangan \"dua ribu empat ratus tujuh\" ditulis dengan angka ...", ["2.047", "2.470", "2.407", "20.407"], 2,
+    ["Ubah kata ke angka::dua ribu = 2.000; empat ratus = 400; puluhan = 0; tujuh = 7", "Jumlahkan::2.000 + 400 + 7 = 2.407"]],
+  ["Nilai angka 4 pada bilangan 9.456 adalah ...", ["400", "4.000", "40", "4"], 0,
+    ["Tentukan nilai tempat angka 4::Pada 9.456, angka 4 berada di tempat ratusan", "Hitung nilainya::4 × 100 = 400"]],
+  ["Hasil dari 600 + 250 adalah ...", ["750", "840", "850", "950"], 2,
+    ["Jumlahkan ratusan::600 + 200 = 800", "Tambahkan puluhan::800 + 50 = 850"]],
+  ["Hasil dari 6 × 9 adalah ...", ["56", "54", "63", "45"], 1,
+    ["Perkalian dasar::6 × 9 = 54"]],
+  ["Bilangan berikut yang merupakan kelipatan 6 adalah ...", ["14", "16", "20", "18"], 3,
+    ["Daftar kelipatan 6::6, 12, 18, 24, 30, ...", "Bilangan yang sesuai::18 (karena 6 × 3 = 18)"]],
+  ["Urutan bilangan 6.081; 6.801; 6.180; 6.018 dari yang terbesar ke terkecil adalah ...", ["6.018; 6.081; 6.180; 6.801", "6.801; 6.081; 6.180; 6.018", "6.180; 6.801; 6.081; 6.018", "6.801; 6.180; 6.081; 6.018"], 3,
+    ["Bandingkan ratusan::6.801 (800) > 6.180 (100) > 6.081 dan 6.018 (0 ratusan)", "Bandingkan puluhan pada 6.0xx::81 > 18 sehingga 6.081 > 6.018", "Urutan turun::6.801; 6.180; 6.081; 6.018"]],
+  ["Jumlah siswa SD Harapan adalah 2.845 siswa. Angka 8 pada bilangan tersebut bernilai ...", ["800", "80", "8.000", "8"], 0,
+    ["Nilai tempat angka 8::Pada 2.845, angka 8 berada di tempat ratusan", "Hitung nilainya::8 × 100 = 800"]],
+  ["4.267 = 4.000 + ... + 60 + 7. Bilangan yang tepat untuk mengisi titik-titik adalah ...", ["2", "20", "200", "2.000"], 2,
+    ["Uraikan bentuk panjang 4.267::4.267 = 4.000 + 200 + 60 + 7", "Bilangan yang hilang::200"]],
+  ["Pak Joko memanen 427 jeruk pada hari Senin dan 385 jeruk pada hari Selasa. Jumlah jeruk yang dipanen adalah ... buah.", ["802", "812", "822", "912"], 1,
+    ["Kalimat matematika::427 + 385", "Hitung penjumlahan::427 + 385 = 812 buah"]],
+  ["Toko beras mempunyai persediaan 900 kg. Hari ini terjual 356 kg. Sisa beras di toko adalah ... kg.", ["544", "556", "654", "644"], 0,
+    ["Kalimat matematika::900 − 356", "Hitung pengurangan::900 − 356 = 544 kg"]],
+  ["Di aula ada 9 baris kursi. Setiap baris terdapat 8 kursi. Jumlah semua kursi di aula adalah ... kursi.", ["64", "81", "72", "78"], 2,
+    ["Kalimat matematika::9 × 8", "Hitung perkalian::9 × 8 = 72 kursi"]],
+  ["Bu Guru membagikan 48 pensil sama banyak ke 6 kotak. Setiap kotak berisi ... pensil.", ["6", "7", "9", "8"], 3,
+    ["Kalimat matematika::48 : 6", "Hitung pembagian::48 : 6 = 8 pensil (karena 6 × 8 = 48)"]],
+  ["Dengan angka 5, 0, 9, dan 3 (setiap angka dipakai satu kali), bilangan empat angka terkecil yang lebih dari 5.000 adalah ...", ["3.059", "5.039", "5.093", "5.309"], 1,
+    ["Syarat lebih dari 5.000::Ribuan harus 5 atau 9; pilih yang lebih kecil yaitu 5", "Susun sisa angka (0, 3, 9) dari terkecil::0 di ratusan, 3 di puluhan, 9 di satuan → 5.039"]],
+  ["Bilangan 7.4□5 lebih besar dari 7.415 dan lebih kecil dari 7.435. Angka yang tepat untuk mengisi □ adalah ...", ["2", "1", "3", "4"], 0,
+    ["Rentang bilangan::7.415 < 7.4□5 < 7.435", "Tentukan angka puluhan::Di antara 1 puluhan dan 3 puluhan adalah 2 → 7.425"]],
+  ["Koperasi sekolah mempunyai 650 pensil. Hari Senin terjual 280 pensil. Hari Selasa datang 175 pensil baru. Banyak pensil di koperasi sekarang adalah ... pensil.", ["455", "535", "555", "545"], 3,
+    ["Kurangi pensil yang terjual::650 − 280 = 370 pensil", "Tambah pensil baru::370 + 175 = 545 pensil"]],
+  ["Bu Lani membuat 5 kotak kue. Setiap kotak berisi 18 kue. Semua kue dibagikan sama banyak kepada 6 tetangga. Setiap tetangga menerima ... kue.", ["12", "18", "15", "14"], 2,
+    ["Hitung seluruh kue::5 × 18 = 90 kue", "Bagi rata ke 6 tetangga::90 : 6 = 15 kue"]],
+  ["Lampu merah berkedip setiap 4 detik dan lampu biru berkedip setiap 6 detik. Pada detik ke-0 kedua lampu berkedip bersamaan. Kedua lampu akan berkedip bersamaan lagi pada detik ke ...", ["10", "12", "18", "24"], 1,
+    ["Kelipatan 4::4, 8, 12, 16, 20, 24, ...", "Kelipatan 6::6, 12, 18, 24, ...", "Kelipatan persekutuan terkecil (KPK)::12 detik"]],
+  ["Pecahan \"satu per enam\" jika ditulis dengan angka menjadi ...", [F("{1|6}"), F("{6|1}"), F("{1|5}"), F("{6|6}")], 0,
+    ["Pembilang = 1, penyebut = 6::Ditulis " + F("{1|6}")]],
+  ["Pecahan yang senilai dengan " + F("{2|3}") + " adalah ...", [F("{3|4}"), F("{4|6}"), F("{2|6}"), F("{4|5}")], 1,
+    ["Kalikan pembilang dan penyebut dengan 2::" + F("{2|3}") + " = " + F("{2×2|3×2}") + " = " + F("{4|6}")]],
+  ["Pecahan desimal 0,3 sama dengan pecahan ...", [F("{3|100}"), F("{1|3}"), F("{30|10}"), F("{3|10}")], 3,
+    ["Nilai tempat persepuluhan::0,3 dibaca tiga persepuluh", "Bentuk pecahan::" + F("{3|10}")]],
+  ["Tanda yang tepat untuk mengisi titik-titik " + F("{6|9}") + " ... " + F("{4|9}") + " adalah ...", [">", "<", "=", "+"], 0,
+    ["Penyebut sudah sama (9)::Bandingkan pembilangnya (6 dan 4)", "Karena 6 > 4::" + F("{6|9}") + " > " + F("{4|9}")]],
+  ["Ibu membeli " + F("{4|9}") + " kg gula dan " + F("{3|9}") + " kg tepung. Berat belanjaan Ibu seluruhnya adalah ... kg.", [F("{1|9}"), F("{7|18}"), F("{7|9}"), F("{12|9}")], 2,
+    ["Penyebut sudah sama (9)::Jumlahkan pembilangnya", "Hitung::" + F("{4|9}") + " + " + F("{3|9}") + " = " + F("{7|9}") + " kg"]],
+  ["Sebuah botol berisi " + F("{8|10}") + " liter sirup. Sebanyak " + F("{5|10}") + " liter sirup diminum. Sisa sirup dalam botol adalah ... liter.", [F("{13|10}"), F("{3|20}"), F("{5|10}"), F("{3|10}")], 3,
+    ["Penyebut sudah sama (10)::Kurangkan pembilangnya", "Hitung::" + F("{8|10}") + " − " + F("{5|10}") + " = " + F("{3|10}") + " liter"]],
+  ["Pecahan " + F("{60|100}") + " sama dengan ...", ["6%", "60%", "600%", "0,6%"], 1,
+    ["Arti persen (per seratus)::" + F("{60|100}") + " = 60%"]],
+  ["Pecahan berikut senilai dengan " + F("{3|4}") + ", kecuali ...", [F("{8|12}"), F("{6|8}"), F("{9|12}"), F("{12|16}")], 0,
+    ["Cek tiap pilihan::" + F("{6|8}") + " = " + F("{3|4}") + "; " + F("{9|12}") + " = " + F("{3|4}") + "; " + F("{12|16}") + " = " + F("{3|4}"), "Yang tidak senilai::" + F("{8|12}") + " disederhanakan (÷4) menjadi " + F("{2|3}") + " ≠ " + F("{3|4}")]],
+  ["Kebun Pak Anto dibagi menjadi 100 petak sama luas. Cabai ditanam di " + F("{3|10}") + " bagian dan tomat di 0,4 bagian. Sisanya ditanami terong. Bagian kebun yang ditanami terong adalah ...", ["7%", "30%", "40%", "70%"], 1,
+    ["Ubah ke persen::Cabai: " + F("{3|10}") + " = 30%; Tomat: 0,4 = 40%", "Hitung sisa untuk terong::100% − (30% + 40%) = 100% − 70% = 30%"]],
+  ["Perhatikan pola bilangan: 5, 10, 15, 20, ... Bilangan berikutnya adalah ...", ["22", "24", "25", "30"], 2,
+    ["Cari aturan pola::5 → 10 (+5), 10 → 15 (+5), 15 → 20 (+5)", "Hitung suku berikutnya::20 + 5 = 25"]],
+  ["Perhatikan pola gambar berikut!<div class='pattern-box'>■ ▲ ● ■ ▲ ● ■ ▲ ● ...</div>Gambar ke-11 adalah ...", ["■", "●", "★", "▲"], 3,
+    ["Identifikasi unit berulang::Pola berulang tiap 3 gambar (■, ▲, ●)", "Tentukan posisi ke-11::11 = (3 × 3) + 2 → urutan ke-2 dalam blok baru adalah ▲"]],
+  ["Rina menempel stiker setiap hari. Hari pertama 2 stiker, hari kedua 5 stiker, hari ketiga 8 stiker, dan seterusnya bertambah 3. Pada hari ke-9, Rina menempel ... stiker.", ["26", "24", "29", "27"], 0,
+    ["Tuliskan pola hari ke-1 sampai ke-9 (+3 tiap hari)::H1: 2; H2: 5; H3: 8; H4: 11; H5: 14; H6: 17; H7: 20; H8: 23; H9: 26", "Jawaban::26 stiker"]]
+];
+
+const L = "ABCD";
+const TOTAL_SOAL = PG.length;
+const state = {
+  pg: Array(PG.length).fill(null),
+  submitted: false,
+  timeLeft: 60 * 60
+};
+
+function renderSteps(st) {
+  return `<ol class="s">${st.map(item => {
+    const idx = item.indexOf("::");
+    const title = idx >= 0 ? item.slice(0, idx) : "Langkah";
+    const body = idx >= 0 ? item.slice(idx + 2) : item;
+    return `<li><b>${F(title)}</b><span class="m">${F(body)}</span></li>`;
+  }).join("")}</ol>`;
+}
+
+function renderPG() {
+  document.getElementById("pg").innerHTML = PG.map(([q, opts, ans, st], i) => `
+    <div class="q" id="card-pg-${i}">
+      <span class="no">${i + 1}</span>
+      <div class="q-body">${F(q)}</div>
+      <div class="opts">
+        ${opts.map((t, k) => `<button type="button" class="o" data-pg="${i}" data-k="${k}">${L[k]}. ${F(t)}</button>`).join("")}
+      </div>
+      <div class="lock-note" id="lock-pg-${i}">🔒 Pembahasan terkunci sampai seluruh soal selesai dikerjakan atau waktu habis.</div>
+      <details class="bahas" id="bahas-pg-${i}">
+        <summary>Pembahasan</summary>
+        ${renderSteps(st)}
+        <div class="ans">Kunci Jawaban: ${L[ans]}. ${F(opts[ans])}</div>
+      </details>
+    </div>
+  `).join("");
+}
+
+function getUnanswered() {
+  const missing = [];
+  state.pg.forEach((v, i) => { if (v === null) missing.push(`No. ${i + 1}`); });
+  return missing;
+}
+
+function updateProgress() {
+  const answeredCount = TOTAL_SOAL - getUnanswered().length;
+  document.getElementById("progTxt").textContent = `Terjawab: ${answeredCount} / ${TOTAL_SOAL} soal`;
+}
+
+function unlockSolutions(reasonText) {
+  state.submitted = true;
+  document.querySelectorAll(".lock-note").forEach(el => el.style.display = "none");
+  document.querySelectorAll("details.bahas").forEach(el => el.classList.add("open-allowed"));
+
+  PG.forEach(([, , ansIdx], i) => {
+    const picked = state.pg[i];
+    const btns = document.querySelectorAll(`button.o[data-pg="${i}"]`);
+    btns.forEach(b => {
+      b.disabled = true;
+      const k = Number(b.dataset.k);
+      if (k === ansIdx) b.classList.add("ok");
+      else if (k === picked) b.classList.add("no2");
+    });
+  });
+
+  const alertBox = document.getElementById("alertBox");
+  alertBox.className = "alert-box show";
+  alertBox.innerHTML = `✅ <b>Pembahasan telah dibuka!</b> ${reasonText} Klik tombol <b>Pembahasan</b> pada tiap soal untuk mempelajari langkah penyelesaiannya.`;
+  document.getElementById("btnFinish").textContent = "Pembahasan Terbuka";
+}
+
+function handleFinishClick() {
+  if (state.submitted) return;
+  const missing = getUnanswered();
+  if (missing.length > 0) {
+    const alertBox = document.getElementById("alertBox");
+    alertBox.className = "alert-box show";
+    alertBox.innerHTML = `⚠️ Masih ada <b>${missing.length} soal</b> yang belum diisi: <b>${missing.join(", ")}</b>. Selesaikan semua soal terlebih dahulu agar pembahasan bisa dibuka!`;
+    return;
+  }
+  unlockSolutions("Semua 30 soal sudah kamu kerjakan.");
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function startTimer() {
+  const timerBox = document.getElementById("timerBox");
+  const iv = setInterval(() => {
+    if (state.submitted || state.timeLeft <= 0) {
+      clearInterval(iv);
+      if (!state.submitted && state.timeLeft <= 0) {
+        timerBox.textContent = "⏱️ Waktu Habis: 00:00";
+        unlockSolutions("Waktu 60 menit telah berakhir.");
+      }
+      return;
+    }
+    state.timeLeft -= 1;
+    timerBox.textContent = `⏱️ Sisa Waktu: ${formatTime(state.timeLeft)}`;
+    if (state.timeLeft <= 300) timerBox.classList.add("warn");
+  }, 1000);
+}
+
+document.addEventListener("click", e => {
+  const btn = e.target.closest("button.o[data-pg]");
+  if (!btn || state.submitted) return;
+  const qIdx = Number(btn.dataset.pg);
+  const optIdx = Number(btn.dataset.k);
+  state.pg[qIdx] = optIdx;
+
+  document.querySelectorAll(`button.o[data-pg="${qIdx}"]`).forEach(b => {
+    b.classList.toggle("sel", Number(b.dataset.k) === optIdx);
+  });
+  updateProgress();
+});
+
+document.getElementById("btnFinish").addEventListener("click", handleFinishClick);
+
+renderPG();
+updateProgress();
+startTimer();
+</script>
+</body>
+</html>
