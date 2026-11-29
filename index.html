@@ -25,7 +25,6 @@
         }
 
         .container {
-            /* Diperlebar sedikit menjadi 920px agar 3 kolom kartu UAS muat sejajar dengan proporsional */
             max-width: 920px;
             margin: 0 auto;
             padding: 20px;
@@ -55,6 +54,7 @@
             border-radius: 50%;
             opacity: 0.2;
         }
+
         .header::after {
             content: '';
             position: absolute;
@@ -76,8 +76,8 @@
             z-index: 2;
         }
 
-        .header h1 { 
-            margin: 0; 
+        .header h1 {
+            margin: 0;
             font-size: 2.2rem;
             position: relative;
             z-index: 2;
@@ -85,7 +85,7 @@
             text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
             letter-spacing: 0.5px;
         }
-        
+
         .bimbel-tag {
             margin: 5px 0 10px 0;
             font-size: 1rem;
@@ -116,7 +116,6 @@
             position: relative;
         }
 
-        /* Variasi aksen warna kuning untuk sesi UAS agar mudah dibedakan siswa */
         .category-section.uas-section {
             border-left-color: var(--yellow);
         }
@@ -145,7 +144,6 @@
 
         .grid-menu {
             display: grid;
-            /* Diatur ke 240px agar 3 kartu UAS dapat tampil berdampingan (3 kolom) di layar desktop */
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
             gap: 20px;
         }
@@ -210,16 +208,16 @@
             transform: scale(1.15) rotate(5deg);
         }
 
-        .card h3 { 
-            margin: 0 0 10px 0; 
-            font-size: 1.25rem; 
-            color: var(--navy); 
+        .card h3 {
+            margin: 0 0 10px 0;
+            font-size: 1.25rem;
+            color: var(--navy);
         }
-        
-        .card p { 
-            margin: 0 0 22px 0; 
-            font-size: 0.92rem; 
-            color: #64748b; 
+
+        .card p {
+            margin: 0 0 22px 0;
+            font-size: 0.92rem;
+            color: #64748b;
         }
 
         .btn-mulai {
@@ -258,11 +256,11 @@
             <div class="ruang-title">Ruang Belajar Kelas 4</div>
         </div>
 
-        <!-- Sesi 1: Prediksi UTS -->
+        <!-- Sesi 1: Prediksi UTS (2 Paket) -->
         <div class="category-section">
             <h2 class="category-title">🎯 Prediksi UTS Matematika 2026/2027 Semester 1</h2>
             <p class="section-desc">Halo Kelas 4! Yuk, siapkan dirimu untuk Ujian Tengah Semester. Pilih paket di bawah ini dan kerjakan dengan teliti ya!</p>
-            
+
             <div class="grid-menu">
                 <!-- Tombol UTS Paket 1 -->
                 <a href="paket-1.html" class="card">
@@ -271,7 +269,7 @@
                     <p>Latihan soal cerita seru dan pemecahan masalah matematika.</p>
                     <div class="btn-mulai">Mulai Paket 1</div>
                 </a>
-                
+
                 <!-- Tombol UTS Paket 2 -->
                 <a href="paket-2.html" class="card">
                     <div class="card-icon">🚀</div>
@@ -286,7 +284,7 @@
         <div class="category-section uas-section">
             <h2 class="category-title">🏆 Prediksi UAS Matematika 2026/2027 Semester 1</h2>
             <p class="section-desc">Siap hadapi Ujian Akhir Semester? Latih pemahaman konsep dan penalaranmu dengan 3 paket soal prediksi UAS berikut ini!</p>
-            
+
             <div class="grid-menu">
                 <!-- Tombol UAS Paket 1 -->
                 <a href="uas-paket-1.html" class="card">
@@ -295,7 +293,7 @@
                     <p>Uji pemahaman konsep dasar dan soal cerita komprehensif.</p>
                     <div class="btn-mulai">Mulai UAS 1</div>
                 </a>
-                
+
                 <!-- Tombol UAS Paket 2 -->
                 <a href="uas-paket-2.html" class="card">
                     <div class="card-icon">🧠</div>
