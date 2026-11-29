@@ -3,47 +3,82 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>UAS Paket 2 - Prediksi Soal Matematika Kelas 4 | VisualMath.Lim</title>
+<title>CBT UAS Paket 2 - Prediksi Soal Matematika Kelas 4 | VisualMath.Lim</title>
 <style>
-:root{--navy:#022050;--cyan:#00d6d8;--yel:#ffd300;--bg:#f2f8fb;--card:#fff;--tx:#15233d;--bd:#d5e3ec}
-@media(prefers-color-scheme:dark){:root{--bg:#07142e;--card:#0d2147;--tx:#e8f1fb;--bd:#1d3a6b}}
+:root{--navy:#022050;--cyan:#00d6d8;--yel:#ffd300;--bg:#f2f8fb;--card:#fff;--tx:#15233d;--bd:#d5e3ec;--mut:#64748b;--head:#022050}
+@media(prefers-color-scheme:dark){:root{--bg:#07142e;--card:#0d2147;--tx:#e8f1fb;--bd:#1d3a6b;--mut:#94a3b8;--head:#ffd300}}
 *{box-sizing:border-box}
-body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6}
+[hidden]{display:none!important}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.6;min-height:100vh;display:flex;flex-direction:column}
 header{background:var(--navy);color:#fff;border-bottom:5px solid var(--yel)}
-.hd{max-width:920px;margin:auto;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hd{max-width:1040px;margin:auto;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 .hd img{height:68px;width:auto}
 .hd h1{margin:0;font-size:1.25rem;color:var(--cyan)}
 .pita{display:inline-block;background:var(--yel);color:var(--navy);font-weight:800;font-size:.75rem;padding:2px 12px;border-radius:4px;margin-top:4px}
-nav{margin-left:auto}
-nav a{background:var(--cyan);color:var(--navy);font-weight:700;text-decoration:none;padding:8px 18px;border-radius:20px;display:inline-block}
-nav a:hover{background:var(--yel)}
-main{max-width:920px;margin:auto;padding:16px}
-.ttl{background:var(--card);border:1px solid var(--bd);border-left:6px solid var(--yel);border-radius:10px;padding:14px 18px}
-.ttl h2{margin:0 0 6px;color:var(--navy)}
-@media(prefers-color-scheme:dark){.ttl h2{color:var(--yel)}}
-.status-bar{position:sticky;top:8px;z-index:20;background:var(--navy);color:#fff;border:2px solid var(--yel);border-radius:12px;padding:10px 16px;margin:16px 0;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;box-shadow:0 6px 18px rgba(2,32,80,.2)}
+.hd nav{margin-left:auto}
+.hd nav a{background:var(--cyan);color:var(--navy);font-weight:700;text-decoration:none;padding:8px 18px;border-radius:20px;display:inline-block}
+.hd nav a:hover{background:var(--yel)}
+main{width:100%;max-width:1040px;margin:auto;padding:16px;flex:1}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:20px}
+.narrow{max-width:600px;margin:12px auto}
+h2{margin:0 0 8px;color:var(--head);line-height:1.35}
+.info{padding-left:20px;margin:10px 0 18px}
+label{display:block;font-weight:700;margin-bottom:6px}
+input[type=text]{width:100%;padding:12px 14px;font:inherit;border:2px solid var(--bd);border-radius:10px;background:transparent;color:inherit}
+input[type=text]:focus{outline:none;border-color:var(--cyan)}
+.err{color:#dc2626;font-size:.9rem;font-weight:600;min-height:1.5em;margin:4px 0}
+.btn{font:inherit;font-weight:800;border:2px solid transparent;padding:9px 18px;border-radius:24px;cursor:pointer}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-yel{background:var(--yel);color:var(--navy)}
+.btn-cyan{background:var(--cyan);color:var(--navy)}
+.btn-navy{background:var(--navy);color:#fff;border-color:var(--cyan)}
+.btn-line{background:transparent;color:inherit;border-color:var(--bd)}
+.btn-block{width:100%;padding:13px}
+.btn:focus-visible,.o:focus-visible,.num:focus-visible{outline:3px solid var(--cyan);outline-offset:2px}
+
+.status-bar{position:sticky;top:8px;z-index:20;background:var(--navy);color:#fff;border:2px solid var(--yel);border-radius:12px;padding:10px 16px;margin-bottom:16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;box-shadow:0 6px 18px rgba(2,32,80,.2)}
+.who{font-weight:700;overflow-wrap:anywhere}
+.who small{display:block;font-weight:500;color:var(--cyan)}
 .timer-box{background:rgba(255,211,0,.15);border:1px solid var(--yel);color:var(--yel);font-weight:800;font-size:1.05rem;padding:6px 14px;border-radius:8px;font-variant-numeric:tabular-nums}
-.timer-box.warn{background:rgba(220,38,38,.25);border-color:#f87171;color:#fecaca}
-.prog-txt{font-size:.92rem;font-weight:600}
-.btn-finish{background:var(--yel);color:var(--navy);font-weight:800;border:none;padding:8px 16px;border-radius:20px;cursor:pointer;font-size:.9rem}
-.btn-finish:hover{background:var(--cyan)}
-.alert-box{background:rgba(255,211,0,.22);border:2px solid var(--yel);color:var(--tx);padding:10px 14px;border-radius:10px;margin-bottom:14px;font-size:.92rem;display:none}
-.alert-box.show{display:block}
-h3.sec{background:var(--navy);color:var(--yel);padding:8px 16px;border-radius:8px;margin:26px 0 12px}
-.q{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;margin-bottom:16px}
-.no{display:inline-block;background:var(--navy);color:var(--yel);font-weight:800;border-radius:6px;padding:0 10px;margin-right:6px}
-.q-body{display:inline}
+.timer-box.warn{background:rgba(220,38,38,.35);border-color:#f87171;color:#fecaca}
+
+.exam{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start}
+@media(max-width:760px){.exam{grid-template-columns:minmax(0,1fr)}}
+.q-head{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;border-bottom:1px solid var(--bd);padding-bottom:10px;margin-bottom:12px}
+.no{display:inline-block;background:var(--navy);color:var(--yel);font-weight:800;border-radius:6px;padding:2px 12px}
+.bab{font-size:.85rem;color:var(--mut);font-weight:600}
+.sizer button{font:inherit;font-weight:700;background:transparent;color:inherit;border:1px solid var(--bd);border-radius:6px;cursor:pointer;padding:0 10px}
+.q-body{font-size:var(--qs,1.08rem)}
 .pattern-box{background:rgba(0,214,216,.1);border:1px dashed var(--cyan);border-radius:8px;padding:10px 14px;margin:10px 0;font-size:1.15rem;letter-spacing:2px;font-weight:700;text-align:center}
-.o{display:block;width:100%;text-align:left;margin:6px 0;padding:8px 12px;border:2px solid var(--bd);border-radius:8px;background:transparent;color:inherit;font:inherit;cursor:pointer;transition:.15s}
+.opts{margin-top:14px;font-size:var(--qs,1.08rem)}
+.o{display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin:8px 0;padding:10px 12px;border:2px solid var(--bd);border-radius:10px;background:transparent;color:inherit;font:inherit;cursor:pointer;transition:.15s}
+.o .k{flex:none;width:32px;height:32px;border-radius:50%;border:2px solid var(--cyan);display:grid;place-items:center;font-weight:800;font-size:.95rem}
 .o:hover:not(:disabled){border-color:var(--cyan)}
-.o.sel{border-color:var(--navy);background:rgba(0,214,216,.18);font-weight:700}
+.o:disabled{cursor:default}
+.o.sel{border-color:var(--cyan);background:rgba(0,214,216,.18);font-weight:700}
+.o.sel .k{background:var(--cyan);color:var(--navy)}
 .o.ok{background:#16a34a;color:#fff;border-color:#16a34a}
 .o.no2{background:#dc2626;color:#fff;border-color:#dc2626}
-.lock-note{margin-top:10px;font-size:.88rem;color:#64748b;font-style:italic}
-@media(prefers-color-scheme:dark){.lock-note{color:#94a3b8}}
-details.bahas{margin-top:10px;display:none}
-details.bahas.open-allowed{display:block}
-summary{cursor:pointer;font-weight:700;color:var(--navy);background:var(--yel);display:inline-block;padding:5px 14px;border-radius:18px}
+.o.ok .k,.o.no2 .k{background:#fff;color:var(--navy);border-color:#fff}
+.tag{margin-left:auto;font-size:.8rem;font-weight:700}
+.nav-row{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:18px}
+.btn-doubt{background:transparent;color:inherit;border-color:#f59e0b}
+.btn-doubt.on{background:#f59e0b;color:#1c1300}
+
+.side h3{margin:0 0 10px;font-size:1rem;color:var(--head)}
+.grid{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(6,1fr)}}
+.num{font:inherit;font-weight:700;aspect-ratio:1;border-radius:8px;border:2px solid var(--bd);background:transparent;color:inherit;cursor:pointer}
+.num.done{background:#16a34a;border-color:#16a34a;color:#fff}
+.num.doubt{background:#f59e0b;border-color:#f59e0b;color:#1c1300}
+.num.wrong{background:#dc2626;border-color:#dc2626;color:#fff}
+.num.cur{box-shadow:0 0 0 3px var(--cyan)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;margin:12px 0}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:5px;border:2px solid var(--bd);vertical-align:-1px}
+
+.bahas{margin-top:18px;border-top:2px dashed var(--bd);padding-top:12px}
+.bahas h4{display:inline-block;margin:0;color:var(--navy);background:var(--yel);padding:4px 14px;border-radius:18px}
+.verdict{font-weight:800;margin-bottom:8px}
 ol.s{list-style:none;padding:0;margin:12px 0 0;counter-reset:s}
 ol.s li{counter-increment:s;position:relative;padding:8px 10px 8px 46px;margin-bottom:8px;background:rgba(0,214,216,.1);border-radius:8px}
 ol.s li:before{content:counter(s);position:absolute;left:10px;top:8px;width:26px;height:26px;border-radius:50%;background:var(--cyan);color:var(--navy);font-weight:800;text-align:center;line-height:26px}
@@ -52,6 +87,27 @@ ol.s li:before{content:counter(s);position:absolute;left:10px;top:8px;width:26px
 .f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.15;margin:0 2px}
 .f i{font-style:normal;border-bottom:1.5px solid currentColor;padding:0 3px}
 .f b{font-weight:600;padding:0 3px}
+
+.center{text-align:center}
+.nama-hasil{font-size:1.4rem;font-weight:800;overflow-wrap:anywhere}
+.score{width:170px;height:170px;margin:16px auto;border-radius:50%;background:var(--navy);border:8px solid var(--yel);display:flex;flex-direction:column;justify-content:center;color:#fff}
+.score b{font-size:3.4rem;line-height:1;color:var(--yel)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+@media(max-width:480px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stats div{border:1px solid var(--bd);border-radius:10px;padding:8px;font-size:.82rem}
+.stats b{display:block;font-size:1.3rem}
+.motiv{background:rgba(255,211,0,.18);border:2px solid var(--yel);border-radius:12px;padding:14px 16px;margin:16px 0}
+.motiv h3{margin:0 0 4px;font-size:1.15rem}
+.motiv p{margin:6px 0}
+.rinci{text-align:left;margin:16px 0}
+.row{margin-bottom:10px;font-size:.92rem}
+.row span{display:flex;justify-content:space-between;gap:8px}
+.bar{height:10px;border-radius:8px;background:var(--bd);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--cyan)}
+.actions{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+
+.modal{position:fixed;inset:0;z-index:50;background:rgba(2,10,30,.65);display:grid;place-items:center;padding:16px}
+.modal .card{max-width:430px;width:100%;text-align:center;max-height:90vh;overflow:auto}
 footer{text-align:center;padding:20px;color:var(--cyan);background:var(--navy);margin-top:36px}
 </style>
 </head>
@@ -68,23 +124,88 @@ footer{text-align:center;padding:20px;color:var(--cyan);background:var(--navy);m
 </header>
 
 <main>
-  <div class="ttl">
-    <h2>Prediksi UAS - Paket 2 (Matematika Kelas 4)</h2>
-    Kelas IV (Empat) • Pilihan Ganda (30 Soal) • Bab 1 Bilangan Cacah sampai 10.000, Bab 2 Pecahan, Bab 3 Pola Gambar &amp; Pola Bilangan • Waktu <b>60 menit</b>.<br>
-    Kerjakan seluruh soal terlebih dahulu. <b>Pembahasan baru terbuka setelah semua soal terjawab dan kamu menekan tombol Selesai</b> (atau waktu 60 menit habis).
-  </div>
+  <!-- LAYAR 1: IDENTITAS -->
+  <section id="scrStart" class="card narrow" hidden>
+    <h2>Prediksi UAS - Paket 2<br>Matematika Kelas 4</h2>
+    <ul class="info">
+      <li><b>30 soal</b> pilihan ganda, waktu <b>60 menit</b></li>
+      <li>Bab 1 Bilangan Cacah sampai 10.000, Bab 2 Pecahan, Bab 3 Pola Gambar &amp; Pola Bilangan</li>
+      <li>Gunakan tombol <b>Ragu-ragu</b> untuk menandai soal yang ingin diperiksa lagi</li>
+      <li>Ujian bisa diselesaikan setelah semua soal terjawab, atau otomatis saat waktu habis</li>
+      <li>Nilai dan <b>pembahasan</b> muncul setelah ujian selesai</li>
+    </ul>
+    <form id="formStart" novalidate>
+      <label for="inpName">Nama Lengkap</label>
+      <input type="text" id="inpName" maxlength="50" autocomplete="off" placeholder="Tulis namamu di sini">
+      <div class="err" id="errName" role="alert"></div>
+      <button type="submit" class="btn btn-yel btn-block">▶ Mulai Ujian</button>
+    </form>
+  </section>
 
-  <div class="status-bar" id="statusBar">
-    <div class="timer-box" id="timerBox">⏱️ Sisa Waktu: 60:00</div>
-    <div class="prog-txt" id="progTxt">Terjawab: 0 / 30 soal</div>
-    <button type="button" class="btn-finish" id="btnFinish">Selesaikan &amp; Buka Pembahasan</button>
-  </div>
+  <!-- LAYAR 2: UJIAN & PEMBAHASAN -->
+  <section id="scrExam" hidden>
+    <div class="status-bar">
+      <div class="who"><span id="whoName"></span><small id="progTxt"></small></div>
+      <div class="timer-box" id="timerBox"></div>
+      <button type="button" class="btn btn-yel" id="btnTop"></button>
+    </div>
+    <div class="exam">
+      <div class="card">
+        <div class="q-head">
+          <div><span class="no" id="qNo"></span> <span class="bab" id="qBab"></span></div>
+          <div class="sizer">Huruf:
+            <button type="button" data-size="-1" aria-label="Perkecil huruf">A−</button>
+            <button type="button" data-size="1" aria-label="Perbesar huruf">A+</button>
+          </div>
+        </div>
+        <div class="q-body" id="qBody"></div>
+        <div class="opts" id="qOpts"></div>
+        <div class="bahas" id="qBahas" hidden></div>
+        <div class="nav-row">
+          <button type="button" class="btn btn-navy" id="btnPrev">◀ Sebelumnya</button>
+          <button type="button" class="btn btn-doubt" id="btnDoubt">Ragu-ragu</button>
+          <button type="button" class="btn btn-cyan" id="btnNext"></button>
+        </div>
+      </div>
+      <aside class="card side">
+        <h3>Nomor Soal</h3>
+        <div class="grid" id="grid"></div>
+        <div class="legend" id="legend"></div>
+      </aside>
+    </div>
+  </section>
 
-  <div class="alert-box" id="alertBox"></div>
-
-  <h3 class="sec">PILIHAN GANDA (30 Soal)</h3>
-  <div id="pg"></div>
+  <!-- LAYAR 3: HASIL -->
+  <section id="scrResult" class="card narrow center" hidden>
+    <h2>Hasil Ujian</h2>
+    <div class="nama-hasil" id="resName"></div>
+    <div class="bab" id="resInfo"></div>
+    <div class="score"><span>Nilai</span><b id="resScore"></b></div>
+    <div class="stats">
+      <div><b id="resBenar"></b>Benar</div>
+      <div><b id="resSalah"></b>Salah</div>
+      <div><b id="resKosong"></b>Kosong</div>
+      <div><b id="resWaktu"></b>Waktu dipakai</div>
+    </div>
+    <div class="motiv" id="resMotiv"></div>
+    <div class="rinci" id="resBab"></div>
+    <div class="actions">
+      <button type="button" class="btn btn-yel" id="btnReview">📖 Lihat Pembahasan</button>
+      <button type="button" class="btn btn-line" id="btnReset">🔄 Ulangi / Peserta Baru</button>
+    </div>
+  </section>
 </main>
+
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="mTitle" hidden>
+  <div class="card">
+    <h2 id="mTitle"></h2>
+    <p id="mText"></p>
+    <div class="actions">
+      <button type="button" class="btn btn-line" id="mNo"></button>
+      <button type="button" class="btn btn-yel" id="mYes"></button>
+    </div>
+  </div>
+</div>
 
 <footer>© Bimbel VisualMath.Lim – Math Mastery</footer>
 
@@ -93,6 +214,7 @@ const F = s => s.replace(/\{([^|{}]+)\|([^|{}]+)\}/g, (_, a, b) =>
   `<span class="f"><i>${a}</i><b>${b}</b></span>`
 );
 
+/* Format: [soal, [pilihan], indeks kunci (0=A), [langkah "Judul::Isi"]] */
 const PG = [
   ["Bilangan 7.362 dibaca ...", ["tujuh ribu tiga ratus dua puluh enam", "tujuh ribu tiga ratus enam puluh dua", "tujuh ribu enam ratus tiga puluh dua", "tujuh ratus tiga ribu enam puluh dua"], 1,
     ["Uraikan nilai tempat::7 ribuan = 7.000; 3 ratusan = 300; 6 puluhan = 60; 2 satuan = 2", "Gabungkan bacaan::tujuh ribu tiga ratus enam puluh dua"]],
@@ -136,7 +258,7 @@ const PG = [
     ["Kalikan pembilang dan penyebut dengan 2::" + F("{2|3}") + " = " + F("{2×2|3×2}") + " = " + F("{4|6}")]],
   ["Pecahan desimal 0,3 sama dengan pecahan ...", [F("{3|100}"), F("{1|3}"), F("{30|10}"), F("{3|10}")], 3,
     ["Nilai tempat persepuluhan::0,3 dibaca tiga persepuluh", "Bentuk pecahan::" + F("{3|10}")]],
-  ["Tanda yang tepat untuk mengisi titik-titik " + F("{6|9}") + " ... " + F("{4|9}") + " adalah ...", [">", "<", "=", "+"], 0,
+  ["Tanda yang tepat untuk mengisi titik-titik " + F("{6|9}") + " ... " + F("{4|9}") + " adalah ...", ["&gt;", "&lt;", "=", "+"], 0,
     ["Penyebut sudah sama (9)::Bandingkan pembilangnya (6 dan 4)", "Karena 6 > 4::" + F("{6|9}") + " > " + F("{4|9}")]],
   ["Ibu membeli " + F("{4|9}") + " kg gula dan " + F("{3|9}") + " kg tepung. Berat belanjaan Ibu seluruhnya adalah ... kg.", [F("{1|9}"), F("{7|18}"), F("{7|9}"), F("{12|9}")], 2,
     ["Penyebut sudah sama (9)::Jumlahkan pembilangnya", "Hitung::" + F("{4|9}") + " + " + F("{3|9}") + " = " + F("{7|9}") + " kg"]],
@@ -156,13 +278,87 @@ const PG = [
     ["Tuliskan pola hari ke-1 sampai ke-9 (+3 tiap hari)::H1: 2; H2: 5; H3: 8; H4: 11; H5: 14; H6: 17; H7: 20; H8: 23; H9: 26", "Jawaban::26 stiker"]]
 ];
 
+/* Rentang nomor tiap bab (indeks mulai dari 0) */
+const BAB = [
+  { nama: "Bab 1 - Bilangan Cacah", dari: 0, sampai: 17 },
+  { nama: "Bab 2 - Pecahan", dari: 18, sampai: 26 },
+  { nama: "Bab 3 - Pola", dari: 27, sampai: 29 }
+];
+
 const L = "ABCD";
-const TOTAL_SOAL = PG.length;
-const state = {
-  pg: Array(PG.length).fill(null),
-  submitted: false,
-  timeLeft: 60 * 60
-};
+const TOTAL = PG.length;
+const DURASI = 60 * 60; // detik
+const KEY = "vml-cbt-uas-paket2-kls4";
+const $ = id => document.getElementById(id);
+
+let state = null;
+let timerId = null;
+let fontSize = 1.08;
+
+function newState(name) {
+  return {
+    name, answers: Array(TOTAL).fill(null), doubt: Array(TOTAL).fill(false),
+    cur: 0, end: Date.now() + DURASI * 1000, done: false, used: 0, timeUp: false
+  };
+}
+
+/* Jawaban disimpan agar tidak hilang saat halaman ter-refresh */
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+}
+function load() {
+  try {
+    const s = JSON.parse(localStorage.getItem(KEY));
+    if (s && typeof s.name === "string" && Array.isArray(s.answers) &&
+        s.answers.length === TOTAL && Array.isArray(s.doubt)) return s;
+  } catch (e) {}
+  return null;
+}
+function clearSave() {
+  try { localStorage.removeItem(KEY); } catch (e) {}
+}
+
+function show(id) {
+  ["scrStart", "scrExam", "scrResult"].forEach(s => $(s).hidden = s !== id);
+  window.scrollTo(0, 0);
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+const timeLeft = () => Math.max(0, Math.ceil((state.end - Date.now()) / 1000));
+const emptyList = () => state.answers.map((v, i) => v === null ? i + 1 : null).filter(Boolean);
+const babOf = i => BAB.find(b => i >= b.dari && i <= b.sampai).nama;
+
+/* ---------- Modal ---------- */
+let onYes = null;
+function ask(title, text, yesLabel, noLabel, action) {
+  $("mTitle").textContent = title;
+  $("mText").textContent = text;
+  $("mYes").textContent = yesLabel;
+  $("mNo").textContent = noLabel || "";
+  $("mNo").hidden = !noLabel;
+  onYes = action || null;
+  $("modal").hidden = false;
+  $("mYes").focus();
+}
+function closeModal() { $("modal").hidden = true; onYes = null; }
+
+/* ---------- Ujian ---------- */
+function startTimer() {
+  clearInterval(timerId);
+  tick();
+  if (!state.done) timerId = setInterval(tick, 500);
+}
+function tick() {
+  if (state.done) return;
+  const left = timeLeft();
+  $("timerBox").textContent = `⏱️ ${formatTime(left)}`;
+  $("timerBox").classList.toggle("warn", left <= 300);
+  if (left <= 0) finish(true);
+}
 
 function renderSteps(st) {
   return `<ol class="s">${st.map(item => {
@@ -173,110 +369,215 @@ function renderSteps(st) {
   }).join("")}</ol>`;
 }
 
-function renderPG() {
-  document.getElementById("pg").innerHTML = PG.map(([q, opts, ans, st], i) => `
-    <div class="q" id="card-pg-${i}">
-      <span class="no">${i + 1}</span>
-      <div class="q-body">${F(q)}</div>
-      <div class="opts">
-        ${opts.map((t, k) => `<button type="button" class="o" data-pg="${i}" data-k="${k}">${L[k]}. ${F(t)}</button>`).join("")}
-      </div>
-      <div class="lock-note" id="lock-pg-${i}">🔒 Pembahasan terkunci sampai seluruh soal selesai dikerjakan atau waktu habis.</div>
-      <details class="bahas" id="bahas-pg-${i}">
-        <summary>Pembahasan</summary>
-        ${renderSteps(st)}
-        <div class="ans">Kunci Jawaban: ${L[ans]}. ${F(opts[ans])}</div>
-      </details>
-    </div>
-  `).join("");
+function renderQuestion() {
+  const i = state.cur;
+  const [q, opts, key, steps] = PG[i];
+  const picked = state.answers[i];
+  const done = state.done;
+
+  $("qNo").textContent = `Soal ${i + 1} / ${TOTAL}`;
+  $("qBab").textContent = babOf(i);
+  $("qBody").innerHTML = F(q);
+  $("qOpts").innerHTML = opts.map((t, k) => {
+    let cls = "", tag = "";
+    if (!done && k === picked) cls = "sel";
+    if (done && k === key) { cls = "ok"; tag = k === picked ? "✔ Jawabanmu" : "✔ Kunci"; }
+    else if (done && k === picked) { cls = "no2"; tag = "✘ Jawabanmu"; }
+    return `<button type="button" class="o ${cls}" data-k="${k}" aria-pressed="${k === picked}" ${done ? "disabled" : ""}>
+      <span class="k">${L[k]}</span><span>${F(t)}</span><span class="tag">${tag}</span></button>`;
+  }).join("");
+
+  $("qBahas").hidden = !done;
+  $("qBahas").innerHTML = done ? `
+    <div class="verdict">${picked === null ? "⚪ Soal ini tidak dijawab." : picked === key ? "✅ Jawabanmu benar!" : "❌ Jawabanmu belum tepat."}</div>
+    <h4>Pembahasan</h4>
+    ${renderSteps(steps)}
+    <div class="ans">Kunci Jawaban: ${L[key]}. ${F(opts[key])}</div>` : "";
+
+  $("btnPrev").disabled = i === 0;
+  $("btnDoubt").hidden = done;
+  $("btnDoubt").classList.toggle("on", state.doubt[i]);
+  $("btnDoubt").textContent = state.doubt[i] ? "✓ Ragu-ragu" : "Ragu-ragu";
+  const last = i === TOTAL - 1;
+  $("btnNext").textContent = !last ? "Selanjutnya ▶" : done ? "Lihat Nilai" : "Selesai ✔";
+  renderGrid();
 }
 
-function getUnanswered() {
-  const missing = [];
-  state.pg.forEach((v, i) => { if (v === null) missing.push(`No. ${i + 1}`); });
-  return missing;
+function renderGrid() {
+  $("grid").innerHTML = PG.map((p, i) => {
+    let cls = "";
+    const a = state.answers[i];
+    if (state.done) cls = a === p[2] ? "done" : a === null ? "" : "wrong";
+    else if (state.doubt[i]) cls = "doubt";
+    else if (a !== null) cls = "done";
+    if (i === state.cur) cls += " cur";
+    const status = state.done
+      ? (a === p[2] ? "benar" : a === null ? "kosong" : "salah")
+      : (state.doubt[i] ? "ragu-ragu" : a === null ? "belum dijawab" : "sudah dijawab");
+    return `<button type="button" class="num ${cls}" data-i="${i}" aria-label="Soal ${i + 1}, ${status}">${i + 1}</button>`;
+  }).join("");
+
+  const item = (color, text) => `<span><i style="${color ? `background:${color};border-color:${color}` : ""}"></i>${text}</span>`;
+  $("legend").innerHTML = state.done
+    ? item("#16a34a", "Benar") + item("#dc2626", "Salah") + item("", "Kosong")
+    : item("#16a34a", "Dijawab") + item("#f59e0b", "Ragu-ragu") + item("", "Belum");
+  $("progTxt").textContent = state.done
+    ? "Mode Pembahasan"
+    : `Terjawab: ${TOTAL - emptyList().length} / ${TOTAL} soal`;
 }
 
-function updateProgress() {
-  const answeredCount = TOTAL_SOAL - getUnanswered().length;
-  document.getElementById("progTxt").textContent = `Terjawab: ${answeredCount} / ${TOTAL_SOAL} soal`;
+function openExam() {
+  $("whoName").textContent = `👤 ${state.name}`;
+  $("timerBox").hidden = state.done;
+  $("btnTop").textContent = state.done ? "Lihat Nilai" : "Selesai Ujian";
+  show("scrExam");
+  renderQuestion();
 }
 
-function unlockSolutions(reasonText) {
-  state.submitted = true;
-  document.querySelectorAll(".lock-note").forEach(el => el.style.display = "none");
-  document.querySelectorAll("details.bahas").forEach(el => el.classList.add("open-allowed"));
-
-  PG.forEach(([, , ansIdx], i) => {
-    const picked = state.pg[i];
-    const btns = document.querySelectorAll(`button.o[data-pg="${i}"]`);
-    btns.forEach(b => {
-      b.disabled = true;
-      const k = Number(b.dataset.k);
-      if (k === ansIdx) b.classList.add("ok");
-      else if (k === picked) b.classList.add("no2");
-    });
-  });
-
-  const alertBox = document.getElementById("alertBox");
-  alertBox.className = "alert-box show";
-  alertBox.innerHTML = `✅ <b>Pembahasan telah dibuka!</b> ${reasonText} Klik tombol <b>Pembahasan</b> pada tiap soal untuk mempelajari langkah penyelesaiannya.`;
-  document.getElementById("btnFinish").textContent = "Pembahasan Terbuka";
+function goTo(i) {
+  state.cur = Math.min(TOTAL - 1, Math.max(0, i));
+  save();
+  renderQuestion();
 }
 
-function handleFinishClick() {
-  if (state.submitted) return;
-  const missing = getUnanswered();
-  if (missing.length > 0) {
-    const alertBox = document.getElementById("alertBox");
-    alertBox.className = "alert-box show";
-    alertBox.innerHTML = `⚠️ Masih ada <b>${missing.length} soal</b> yang belum diisi: <b>${missing.join(", ")}</b>. Selesaikan semua soal terlebih dahulu agar pembahasan bisa dibuka!`;
+function requestFinish() {
+  if (state.done) return showResult();
+  const missing = emptyList();
+  if (missing.length) {
+    ask("Belum Selesai", `Masih ada ${missing.length} soal yang belum dijawab: nomor ${missing.join(", ")}.`,
+      "Kerjakan Sekarang", "", () => goTo(missing[0] - 1));
     return;
   }
-  unlockSolutions("Semua 30 soal sudah kamu kerjakan.");
+  const doubts = state.doubt.filter(Boolean).length;
+  ask("Selesaikan Ujian?",
+    (doubts ? `Kamu masih menandai ${doubts} soal ragu-ragu. ` : "") +
+    "Setelah selesai, jawaban tidak bisa diubah lagi.",
+    "Ya, Selesai", "Periksa Lagi", () => finish(false));
 }
 
-function formatTime(sec) {
-  const m = Math.floor(sec / 60);
-  const s = sec % 60;
-  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+function finish(timeUp) {
+  if (state.done) return;
+  state.done = true;
+  state.timeUp = timeUp;
+  state.used = timeUp ? DURASI : DURASI - timeLeft();
+  state.cur = 0;
+  clearInterval(timerId);
+  closeModal();
+  save();
+  showResult();
 }
 
-function startTimer() {
-  const timerBox = document.getElementById("timerBox");
-  const iv = setInterval(() => {
-    if (state.submitted || state.timeLeft <= 0) {
-      clearInterval(iv);
-      if (!state.submitted && state.timeLeft <= 0) {
-        timerBox.textContent = "⏱️ Waktu Habis: 00:00";
-        unlockSolutions("Waktu 60 menit telah berakhir.");
-      }
-      return;
-    }
-    state.timeLeft -= 1;
-    timerBox.textContent = `⏱️ Sisa Waktu: ${formatTime(state.timeLeft)}`;
-    if (state.timeLeft <= 300) timerBox.classList.add("warn");
-  }, 1000);
+/* ---------- Hasil ---------- */
+function motivation(score) {
+  if (score === 100) return ["🏆 Sempurna!", "Luar biasa, semua jawabanmu benar. Ketelitian dan kerja kerasmu membuahkan hasil. Pertahankan, ya!"];
+  if (score >= 85) return ["🌟 Hebat Sekali!", "Pemahamanmu sudah sangat baik. Pelajari soal yang masih keliru, nilaimu bisa lebih tinggi lagi!"];
+  if (score >= 70) return ["👍 Bagus!", "Kamu sudah di jalur yang tepat. Sedikit latihan lagi dan lebih teliti, pasti makin mantap."];
+  if (score >= 50) return ["💪 Ayo, Terus Berlatih!", "Usahamu sudah baik. Baca pembahasannya pelan-pelan, lalu coba kerjakan lagi. Kamu pasti bisa!"];
+  return ["🌱 Jangan Menyerah!", "Setiap kesalahan adalah kesempatan untuk belajar. Pelajari pembahasan satu per satu dan minta bantuan guru atau orang tua. Sedikit demi sedikit kamu akan makin pintar!"];
 }
 
-document.addEventListener("click", e => {
-  const btn = e.target.closest("button.o[data-pg]");
-  if (!btn || state.submitted) return;
-  const qIdx = Number(btn.dataset.pg);
-  const optIdx = Number(btn.dataset.k);
-  state.pg[qIdx] = optIdx;
+function showResult() {
+  closeModal();
+  const benar = state.answers.filter((a, i) => a === PG[i][2]).length;
+  const kosong = emptyList().length;
+  const score = Math.round(benar / TOTAL * 100);
 
-  document.querySelectorAll(`button.o[data-pg="${qIdx}"]`).forEach(b => {
-    b.classList.toggle("sel", Number(b.dataset.k) === optIdx);
+  $("resName").textContent = state.name;
+  $("resInfo").textContent = state.timeUp ? "⏰ Waktu 60 menit telah habis" : "Prediksi UAS Paket 2 • Matematika Kelas 4";
+  $("resScore").textContent = score;
+  $("resBenar").textContent = benar;
+  $("resSalah").textContent = TOTAL - benar - kosong;
+  $("resKosong").textContent = kosong;
+  $("resWaktu").textContent = formatTime(state.used);
+
+  const hasil = BAB.map(b => {
+    let ok = 0;
+    for (let i = b.dari; i <= b.sampai; i++) if (state.answers[i] === PG[i][2]) ok++;
+    const n = b.sampai - b.dari + 1;
+    return { nama: b.nama, ok, n, persen: ok / n * 100 };
   });
-  updateProgress();
+  $("resBab").innerHTML = "<b>Hasil per Bab</b>" + hasil.map(h => `
+    <div class="row"><span>${h.nama}<b>${h.ok} / ${h.n}</b></span>
+    <div class="bar"><i style="width:${h.persen}%"></i></div></div>`).join("");
+
+  const [judul, pesan] = motivation(score);
+  const lemah = hasil.reduce((a, b) => b.persen < a.persen ? b : a);
+  $("resMotiv").innerHTML = `<h3></h3><p></p>`;
+  $("resMotiv").querySelector("h3").textContent = judul;
+  $("resMotiv").querySelector("p").textContent =
+    `${state.name}, ${pesan.charAt(0).toLowerCase() + pesan.slice(1)}` +
+    (score < 100 ? ` Fokus latihan berikutnya: ${lemah.nama}.` : "");
+  show("scrResult");
+}
+
+/* ---------- Event ---------- */
+$("formStart").addEventListener("submit", e => {
+  e.preventDefault();
+  const name = $("inpName").value.trim().replace(/\s+/g, " ");
+  if (name.length < 2) {
+    $("errName").textContent = "Isi namamu dulu sebelum memulai ujian.";
+    $("inpName").focus();
+    return;
+  }
+  $("errName").textContent = "";
+  state = newState(name);
+  save();
+  openExam();
+  startTimer();
 });
 
-document.getElementById("btnFinish").addEventListener("click", handleFinishClick);
+$("qOpts").addEventListener("click", e => {
+  const btn = e.target.closest("button.o");
+  if (!btn || state.done) return;
+  if (timeLeft() <= 0) return finish(true);
+  state.answers[state.cur] = Number(btn.dataset.k);
+  save();
+  renderQuestion();
+});
 
-renderPG();
-updateProgress();
-startTimer();
+$("grid").addEventListener("click", e => {
+  const btn = e.target.closest("button.num");
+  if (btn) {
+    goTo(Number(btn.dataset.i));
+    $("qNo").scrollIntoView({ block: "center" });
+  }
+});
+
+$("btnPrev").addEventListener("click", () => goTo(state.cur - 1));
+$("btnNext").addEventListener("click", () =>
+  state.cur === TOTAL - 1 ? requestFinish() : goTo(state.cur + 1));
+$("btnDoubt").addEventListener("click", () => {
+  state.doubt[state.cur] = !state.doubt[state.cur];
+  save();
+  renderQuestion();
+});
+$("btnTop").addEventListener("click", requestFinish);
+$("btnReview").addEventListener("click", openExam);
+$("btnReset").addEventListener("click", () =>
+  ask("Mulai dari Awal?", "Nilai dan pembahasan saat ini akan dihapus.", "Ya, Mulai Lagi", "Batal", () => {
+    clearSave();
+    state = null;
+    $("inpName").value = "";
+    show("scrStart");
+  }));
+
+$("mYes").addEventListener("click", () => {
+  const action = onYes;
+  closeModal();
+  if (action) action();
+});
+$("mNo").addEventListener("click", closeModal);
+
+document.querySelectorAll("[data-size]").forEach(b => b.addEventListener("click", () => {
+  fontSize = Math.min(1.5, Math.max(0.95, fontSize + Number(b.dataset.size) * 0.12));
+  document.documentElement.style.setProperty("--qs", fontSize + "rem");
+}));
+
+/* ---------- Mulai ---------- */
+state = load();
+if (!state) show("scrStart");
+else if (state.done) showResult();
+else { openExam(); startTimer(); }
 </script>
 </body>
 </html>
