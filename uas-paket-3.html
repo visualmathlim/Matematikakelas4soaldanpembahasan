@@ -1,0 +1,770 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CBT UAS Paket 3 - Matematika Kelas 4 | VisualMath.Lim</title>
+<style>
+:root{
+  --navy:#022050;
+  --cyan:#00d6d8;
+  --teal:#0b7c86;
+  --yel:#ffd300;
+  --bg:#f2f8fb;
+  --card:#ffffff;
+  --tx:#15233d;
+  --bd:#d5e3ec;
+}
+@media(prefers-color-scheme:dark){
+  :root{
+    --bg:#07142e;
+    --card:#0d2147;
+    --tx:#e8f1fb;
+    --bd:#1d3a6b;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Segoe UI',Arial,sans-serif;background:var(--bg);color:var(--tx);line-height:1.65}
+header{background:var(--navy);color:#fff;border-bottom:5px solid var(--yel)}
+.hd{max-width:960px;margin:auto;padding:14px 16px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.hd img{height:66px;width:auto}
+.hd h1{margin:0;font-size:1.25rem;color:var(--cyan)}
+.pita{display:inline-block;background:var(--yel);color:var(--navy);font-weight:800;font-size:.75rem;padding:2px 12px;border-radius:4px;margin-top:4px}
+nav{margin-left:auto}
+nav a{background:var(--cyan);color:var(--navy);font-weight:700;text-decoration:none;padding:8px 18px;border-radius:20px;display:inline-block}
+nav a:hover{background:var(--yel)}
+main{max-width:960px;margin:auto;padding:18px 16px}
+
+/* Layar Login / Identitas Sebelum CBT */
+.start-screen{
+  max-width:560px;
+  margin:24px auto;
+  background:var(--card);
+  border:2px solid var(--cyan);
+  border-top:8px solid var(--navy);
+  border-radius:16px;
+  padding:28px 24px;
+  box-shadow:0 10px 28px rgba(2,32,80,.14);
+}
+.start-screen h2{margin:0 0 6px;color:var(--navy);font-size:1.45rem}
+@media(prefers-color-scheme:dark){.start-screen h2{color:var(--yel)}}
+.start-sub{color:#475569;font-size:.95rem;margin-bottom:18px}
+@media(prefers-color-scheme:dark){.start-sub{color:#cbd5e1}}
+.rules-box{
+  background:rgba(0,214,216,.1);
+  border-left:5px solid var(--cyan);
+  padding:12px 14px;
+  border-radius:8px;
+  margin-bottom:18px;
+  font-size:.92rem;
+}
+.rules-box ul{margin:6px 0 0;padding-left:20px}
+.form-group{margin-bottom:14px}
+.form-group label{display:block;font-weight:700;margin-bottom:5px;font-size:.95rem}
+.form-group input{
+  width:100%;
+  padding:10px 14px;
+  border:2px solid var(--bd);
+  border-radius:10px;
+  font:inherit;
+  background:transparent;
+  color:inherit;
+}
+.form-group input:focus{outline:none;border-color:var(--cyan)}
+.err-msg{color:#dc2626;font-size:.88rem;font-weight:700;margin-bottom:12px;display:none}
+.btn-start{
+  width:100%;
+  background:var(--navy);
+  color:var(--yel);
+  border:none;
+  padding:13px 20px;
+  border-radius:10px;
+  font-size:1.05rem;
+  font-weight:800;
+  cursor:pointer;
+  letter-spacing:.5px;
+  transition:.2s;
+}
+.btn-start:hover{background:var(--teal);color:#fff}
+
+/* Area Ujian CBT */
+.cbt-wrap{display:none}
+.cbt-wrap.active{display:block}
+.status-bar{
+  position:sticky;
+  top:8px;
+  z-index:20;
+  background:var(--navy);
+  color:#fff;
+  border:2px solid var(--yel);
+  border-radius:12px;
+  padding:10px 16px;
+  margin-bottom:16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:12px;
+  flex-wrap:wrap;
+  box-shadow:0 6px 18px rgba(2,32,80,.22);
+}
+.student-badge{font-size:.92rem;font-weight:700;color:var(--cyan)}
+.student-badge span{color:#fff}
+.timer-box{
+  background:rgba(255,211,0,.16);
+  border:1px solid var(--yel);
+  color:var(--yel);
+  font-weight:800;
+  font-size:1rem;
+  padding:5px 12px;
+  border-radius:8px;
+  font-variant-numeric:tabular-nums;
+}
+.timer-box.warn{background:rgba(220,38,38,.28);border-color:#f87171;color:#fecaca}
+.btn-finish{
+  background:var(--yel);
+  color:var(--navy);
+  font-weight:800;
+  border:none;
+  padding:8px 16px;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:.9rem;
+}
+.btn-finish:hover{background:var(--cyan)}
+
+/* Navigasi Nomor Soal CBT */
+.nav-panel{
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:14px 16px;
+  margin-bottom:18px;
+}
+.nav-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.9rem;font-weight:700;flex-wrap:wrap;gap:8px}
+.num-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(36px,1fr));gap:6px}
+.num-btn{
+  border:2px solid var(--bd);
+  background:transparent;
+  color:inherit;
+  font-weight:700;
+  border-radius:8px;
+  padding:6px 0;
+  cursor:pointer;
+  font-size:.85rem;
+}
+.num-btn.done{background:var(--cyan);color:var(--navy);border-color:var(--cyan)}
+.num-btn.right{background:#16a34a;color:#fff;border-color:#16a34a}
+.num-btn.wrong{background:#dc2626;color:#fff;border-color:#dc2626}
+
+.alert-box{
+  background:rgba(255,211,0,.22);
+  border:2px solid var(--yel);
+  color:var(--tx);
+  padding:12px 14px;
+  border-radius:10px;
+  margin-bottom:16px;
+  font-size:.94rem;
+  display:none;
+}
+.alert-box.show{display:block}
+
+/* Kartu Hasil & Motivasi Setelah Selesai */
+.result-card{
+  display:none;
+  background:var(--card);
+  border:3px solid var(--yel);
+  border-radius:16px;
+  padding:24px;
+  margin-bottom:24px;
+  box-shadow:0 10px 26px rgba(2,32,80,.15);
+}
+.result-card.show{display:block}
+.result-top{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;border-bottom:2px dashed var(--bd);padding-bottom:16px;margin-bottom:16px}
+.score-circle{
+  background:var(--navy);
+  color:var(--yel);
+  border:4px solid var(--cyan);
+  border-radius:16px;
+  padding:14px 24px;
+  text-align:center;
+  min-width:140px;
+}
+.score-circle small{display:block;color:var(--cyan);font-size:.8rem;text-transform:uppercase;letter-spacing:1px}
+.score-circle strong{font-size:2.4rem;line-height:1.1}
+.stat-pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:8px}
+.pill{padding:5px 12px;border-radius:20px;font-size:.86rem;font-weight:700}
+.pill.ok{background:rgba(22,163,74,.16);color:#15803d}
+.pill.no{background:rgba(220,38,38,.16);color:#b91c1c}
+@media(prefers-color-scheme:dark){
+  .pill.ok{color:#86efac}
+  .pill.no{color:#fca5a5}
+}
+.motiv-box{
+  background:linear-gradient(135deg,rgba(2,32,80,.06),rgba(0,214,216,.14));
+  border-left:6px solid var(--cyan);
+  padding:14px 16px;
+  border-radius:10px;
+  font-size:1rem;
+}
+.motiv-box h4{margin:0 0 4px;color:var(--navy);font-size:1.08rem}
+@media(prefers-color-scheme:dark){.motiv-box h4{color:var(--yel)}}
+
+/* Kartu Soal & Tipografi Matematika */
+.q{
+  background:var(--card);
+  border:1px solid var(--bd);
+  border-radius:12px;
+  padding:18px;
+  margin-bottom:16px;
+  scroll-margin-top:90px;
+}
+.q-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:10px}
+.no{
+  flex-shrink:0;
+  background:var(--navy);
+  color:var(--yel);
+  font-weight:800;
+  border-radius:8px;
+  padding:2px 11px;
+  font-size:.95rem;
+}
+.q-body{font-size:1.03rem}
+.math-expr{
+  font-family:'Cambria Math',Cambria,'Times New Roman',serif;
+  font-size:1.12rem;
+  font-weight:600;
+  padding:1px 4px;
+}
+.pattern-box{
+  background:rgba(0,214,216,.1);
+  border:1.5px dashed var(--cyan);
+  border-radius:10px;
+  padding:10px 14px;
+  margin:10px 0;
+  font-size:1.2rem;
+  letter-spacing:3px;
+  font-weight:700;
+  text-align:center;
+}
+.o{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  width:100%;
+  text-align:left;
+  margin:7px 0;
+  padding:9px 14px;
+  border:2px solid var(--bd);
+  border-radius:10px;
+  background:transparent;
+  color:inherit;
+  font:inherit;
+  cursor:pointer;
+  transition:.15s;
+}
+.o:hover:not(:disabled){border-color:var(--cyan);background:rgba(0,214,216,.06)}
+.o.sel{border-color:var(--navy);background:rgba(0,214,216,.2);font-weight:700}
+.o.ok{background:#16a34a;color:#fff;border-color:#16a34a;font-weight:700}
+.o.no2{background:#dc2626;color:#fff;border-color:#dc2626}
+.opt-key{
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:rgba(2,32,80,.1);
+  font-weight:800;
+  font-size:.88rem;
+  flex-shrink:0;
+}
+.o.sel .opt-key{background:var(--navy);color:var(--yel)}
+.o.ok .opt-key,.o.no2 .opt-key{background:rgba(255,255,255,.25);color:#fff}
+
+.lock-note{margin-top:10px;font-size:.86rem;color:#64748b;font-style:italic}
+@media(prefers-color-scheme:dark){.lock-note{color:#94a3b8}}
+details.bahas{margin-top:12px;display:none}
+details.bahas.open-allowed{display:block}
+summary{
+  cursor:pointer;
+  font-weight:700;
+  color:var(--navy);
+  background:var(--yel);
+  display:inline-block;
+  padding:6px 16px;
+  border-radius:18px;
+  font-size:.92rem;
+}
+ol.s{list-style:none;padding:0;margin:12px 0 0;counter-reset:s}
+ol.s li{
+  counter-increment:s;
+  position:relative;
+  padding:9px 12px 9px 46px;
+  margin-bottom:8px;
+  background:rgba(0,214,216,.1);
+  border-radius:8px;
+}
+ol.s li:before{
+  content:counter(s);
+  position:absolute;
+  left:10px;
+  top:9px;
+  width:26px;
+  height:26px;
+  border-radius:50%;
+  background:var(--cyan);
+  color:var(--navy);
+  font-weight:800;
+  text-align:center;
+  line-height:26px;
+}
+.m{display:block;margin-top:3px;font-family:'Cambria Math',Cambria,Georgia,serif;font-size:1.06rem}
+.ans{background:var(--navy);color:var(--yel);padding:8px 14px;border-radius:8px;font-weight:700;margin-top:8px}
+
+/* Pecahan Susun Rapi */
+.f{
+  display:inline-flex;
+  flex-direction:column;
+  vertical-align:middle;
+  text-align:center;
+  line-height:1.1;
+  margin:0 3px;
+  font-family:'Cambria Math',Cambria,serif;
+  font-weight:700;
+}
+.f i{font-style:normal;border-bottom:1.6px solid currentColor;padding:0 4px 1px}
+.f b{font-weight:700;padding:1px 4px 0}
+.box-unk{
+  display:inline-block;
+  border:2px solid currentColor;
+  padding:0 6px;
+  border-radius:4px;
+  font-weight:800;
+  line-height:1.2;
+}
+footer{text-align:center;padding:20px;color:var(--cyan);background:var(--navy);margin-top:36px}
+</style>
+</head>
+<body>
+<header>
+  <div class="hd">
+    <img src="logo.png" alt="Logo VisualMath.Lim">
+    <div>
+      <h1>VisualMath.Lim - Ruang Belajar Kelas 4</h1>
+      <span class="pita">CBT • BIMBINGAN BELAJAR - MATH MASTERY</span>
+    </div>
+    <nav><a href="index.html">🏠 Home</a></nav>
+  </div>
+</header>
+
+<main>
+  <!-- TAHAP 1: ISI IDENTITAS SEBELUM MULAI CBT -->
+  <section class="start-screen" id="startScreen">
+    <h2>CBT Prediksi UAS — Paket 3</h2>
+    <p class="start-sub">Matematika Kelas 4 (Fase B) • Kurikulum Merdeka</p>
+
+    <div class="rules-box">
+      <b>Petunjuk Pengerjaan CBT:</b>
+      <ul>
+        <li>Jumlah soal: <b>30 Pilihan Ganda</b> (Bilangan Cacah s.d. 10.000, Pecahan, dan Pola Gambar/Bilangan).</li>
+        <li>Waktu pengerjaan: <b>60 menit</b> (berjalan otomatis setelah tombol <i>Mulai Ujian</i> ditekan).</li>
+        <li>Setelah selesai mengerjakan semua soal, tekan tombol <b>Selesaikan Ujian</b> untuk melihat <b>Nilai Akhir</b>, <b>Motivasi Belajar</b>, dan membuka <b>Pembahasan</b>.</li>
+      </ul>
+    </div>
+
+    <div class="form-group">
+      <label for="inpNama">Nama Lengkap Siswa *</label>
+      <input type="text" id="inpNama" placeholder="Contoh: Ahmad Rizki Pratama" autocomplete="off">
+    </div>
+
+    <div class="form-group">
+      <label for="inpKelas">Kelas / No. Absen *</label>
+      <input type="text" id="inpKelas" placeholder="Contoh: Kelas 4A / Absen 07" autocomplete="off">
+    </div>
+
+    <div class="err-msg" id="errStart">⚠️ Mohon isi Nama Lengkap dan Kelas / No. Absen terlebih dahulu ya!</div>
+
+    <button type="button" class="btn-start" id="btnStart">🚀 Mulai Ujian Sekarang</button>
+  </section>
+
+  <!-- TAHAP 2: LEMBAR UJIAN CBT -->
+  <section class="cbt-wrap" id="cbtWrap">
+    <div class="status-bar">
+      <div class="student-badge">👤 Peserta: <span id="dispNama">-</span> (<span id="dispKelas">-</span>)</div>
+      <div class="timer-box" id="timerBox">⏱️ 60:00</div>
+      <button type="button" class="btn-finish" id="btnFinish">✅ Selesaikan Ujian</button>
+    </div>
+
+    <!-- KARTU HASIL & MOTIVASI (MUNCUL SETELAH SELESAI) -->
+    <div class="result-card" id="resultCard">
+      <div class="result-top">
+        <div>
+          <div style="font-size:.88rem;font-weight:700;color:var(--teal);text-transform:uppercase;letter-spacing:.8px">Hasil Evaluasi CBT UAS Paket 3</div>
+          <h3 style="margin:2px 0 4px;font-size:1.35rem" id="resNama">-</h3>
+          <div style="font-size:.92rem;color:#64748b" id="resKelas">-</div>
+          <div class="stat-pills">
+            <span class="pill ok" id="resBenar">✔ Benar: 0</span>
+            <span class="pill no" id="resSalah">✘ Salah: 0</span>
+          </div>
+        </div>
+        <div class="score-circle">
+          <small>Nilai Akhir</small>
+          <strong id="resNilai">0</strong>
+        </div>
+      </div>
+      <div class="motiv-box">
+        <h4 id="motivTitle">Semangat Terus!</h4>
+        <p style="margin:0" id="motivText">-</p>
+      </div>
+    </div>
+
+    <div class="alert-box" id="alertBox"></div>
+
+    <!-- NAVIGASI NOMOR SOAL -->
+    <div class="nav-panel">
+      <div class="nav-head">
+        <span>Navigasi Nomor Soal (Klik nomor untuk melompat)</span>
+        <span id="progTxt">Terjawab: 0 / 30</span>
+      </div>
+      <div class="num-grid" id="numGrid"></div>
+    </div>
+
+    <!-- DAFTAR SOAL -->
+    <div id="pg"></div>
+  </section>
+</main>
+
+<footer>© Bimbel VisualMath.Lim – Math Mastery | See • Think • Solve</footer>
+
+<script>
+// Helper format pecahan {a|b} dan kotak kosong [?]
+const F = s => s
+  .replace(/\{([^|{}]+)\|([^|{}]+)\}/g, (_, a, b) => `<span class="f"><i>${a}</i><b>${b}</b></span>`)
+  .replace(/\[\?\]/g, '<span class="box-unk">?</span>');
+
+// Daftar 30 Soal UAS Paket 3 (Rapi & Jelas)
+const PG = [
+  ["Bilangan <span class='math-expr'>6.518</span> dibaca ...",
+    ["enam ribu lima ratus delapan belas", "enam ribu lima ratus sepuluh delapan", "enam ribu delapan ratus lima belas", "enam ratus lima ribu delapan belas"], 0,
+    ["Uraikan nilai tempat::6 ribuan = 6.000, 5 ratusan = 500, 1 puluhan + 8 satuan = 18", "Gabungkan bacaan::enam ribu lima ratus delapan belas"]],
+  ["Bilangan <i>\"empat ribu tujuh ratus dua puluh\"</i> ditulis dengan angka ...",
+    ["4.702", "4.720", "4.270", "4.072"], 1,
+    ["Ubah kata ke angka::empat ribu = 4.000; tujuh ratus = 700; dua puluh = 20", "Jumlahkan::4.000 + 700 + 20 = 4.720"]],
+  ["Angka <span class='math-expr'>9</span> pada bilangan <span class='math-expr'>3.947</span> menempati nilai tempat ...",
+    ["satuan", "puluhan", "ratusan", "ribuan"], 2,
+    ["Cek posisi digit pada 3.947::3 ribuan, 9 ratusan, 4 puluhan, 7 satuan", "Nilai tempat angka 9::ratusan (nilainya 900)"]],
+  ["Tanda perbandingan yang tepat untuk mengisi titik-titik <span class='math-expr'>5.184 ... 5.148</span> adalah ...",
+    ["&lt;", "=", "+", "&gt;"], 3,
+    ["Bandingkan ribuan dan ratusan::Keduanya sama-sama memiliki 5 ribuan dan 1 ratusan", "Bandingkan puluhan::8 puluhan (80) lebih besar daripada 4 puluhan (40) → 5.184 &gt; 5.148"]],
+  ["Hasil dari <span class='math-expr'>960 − 430</span> adalah ...",
+    ["530", "520", "430", "630"], 0,
+    ["Kurangkan ratusan::900 − 400 = 500", "Kurangkan puluhan::60 − 30 = 30", "Hasil akhir::500 + 30 = 530"]],
+  ["Hasil dari <span class='math-expr'>72 ÷ 8</span> adalah ...",
+    ["8", "9", "7", "6"], 1,
+    ["Hubungan pembagian dan perkalian::8 × 9 = 72, sehingga 72 ÷ 8 = 9"]],
+  ["Bentuk panjang dari bilangan <span class='math-expr'>8.405</span> adalah ...",
+    ["8.000 + 400 + 5", "8.000 + 40 + 5", "800 + 40 + 5", "8.000 + 400 + 50"], 0,
+    ["Uraikan tiap nilai tempat::8 ribuan (8.000) + 4 ratusan (400) + 0 puluhan (0) + 5 satuan (5)", "Bentuk panjang::8.000 + 400 + 5"]],
+  ["Urutan bilangan <span class='math-expr'>3.260; 3.620; 3.062; 3.206</span> dari yang terkecil ke terbesar adalah ...",
+    ["3.620; 3.260; 3.206; 3.062", "3.062; 3.260; 3.206; 3.620", "3.062; 3.206; 3.260; 3.620", "3.206; 3.062; 3.260; 3.620"], 2,
+    ["Bandingkan ratusan::3.062 (0 ratusan) &lt; 3.206 dan 3.260 (2 ratusan) &lt; 3.620 (6 ratusan)", "Bandingkan puluhan pada 3.2xx::06 &lt; 60 sehingga 3.206 &lt; 3.260", "Urutan naik::3.062; 3.206; 3.260; 3.620"]],
+  ["Nomor ruang ujian adalah <span class='math-expr'>1.794</span>. Angka <span class='math-expr'>9</span> pada nomor tersebut bernilai ...",
+    ["9", "90", "900", "9.000"], 1,
+    ["Nilai tempat angka 9::Pada 1.794, angka 9 berada di tempat puluhan", "Hitung nilainya::9 × 10 = 90"]],
+  ["Hasil panen singkong hari pertama <span class='math-expr'>375 kg</span> dan hari kedua <span class='math-expr'>288 kg</span>. Jumlah singkong yang dipanen adalah ... kg.",
+    ["553", "653", "563", "663"], 3,
+    ["Kalimat matematika::375 + 288", "Hitung penjumlahan::375 + 288 = 663 kg"]],
+  ["Toko alat tulis mempunyai <span class='math-expr'>850</span> buku gambar. Sebanyak <span class='math-expr'>468</span> buku terjual. Sisa buku gambar di toko adalah ... buah.",
+    ["392", "372", "382", "482"], 2,
+    ["Kalimat matematika::850 − 468", "Hitung pengurangan::850 − 468 = 382 buah"]],
+  ["Setiap ikat berisi <span class='math-expr'>15</span> rambutan. Ayah membeli <span class='math-expr'>6</span> ikat. Jumlah rambutan Ayah adalah ... buah.",
+    ["80", "95", "75", "90"], 3,
+    ["Kalimat matematika::15 × 6", "Hitung perkalian::15 × 6 = 90 buah"]],
+  ["Bu Susi membagikan <span class='math-expr'>108</span> kue donat sama banyak kepada <span class='math-expr'>9</span> anak. Setiap anak mendapat ... kue.",
+    ["12", "11", "13", "14"], 0,
+    ["Kalimat matematika::108 ÷ 9", "Hitung pembagian::108 ÷ 9 = 12 kue (karena 9 × 12 = 108)"]],
+  ["Dengan kartu angka <span class='math-expr'>6, 3, 0,</span> dan <span class='math-expr'>7</span> (setiap kartu dipakai satu kali), bilangan empat angka terbesar yang kurang dari <span class='math-expr'>7.000</span> adalah ...",
+    ["7.630", "6.730", "6.703", "6.370"], 1,
+    ["Syarat kurang dari 7.000::Ribuan tidak boleh 7; pilih ribuan terbesar berikutnya yaitu 6", "Susun sisa angka (7, 3, 0) dari terbesar::7 di ratusan, 3 di puluhan, 0 di satuan → 6.730"]],
+  ["Fajar menyusun bilangan empat angka. Angka ribuannya <span class='math-expr'>2</span>, angka ratusannya tiga kali angka ribuannya, angka puluhannya <span class='math-expr'>4</span>, dan angka satuannya <span class='math-expr'>0</span>. Bilangan tersebut adalah ...",
+    ["2.064", "2.640", "2.604", "2.460"], 1,
+    ["Tentukan tiap digit::Ribuan = 2; Ratusan = 3 × 2 = 6; Puluhan = 4; Satuan = 0", "Susun bilangan::2.640"]],
+  ["Koperasi punya <span class='math-expr'>700</span> roti. Pagi terjual <span class='math-expr'>265</span> roti dan sore terjual <span class='math-expr'>185</span> roti. Sisa roti di koperasi adalah ... roti.",
+    ["250", "260", "240", "350"], 0,
+    ["Jumlah roti terjual::265 + 185 = 450 roti", "Hitung sisa roti::700 − 450 = 250 roti"]],
+  ["Ada <span class='math-expr'>6</span> kardus minuman. Setiap kardus berisi <span class='math-expr'>20</span> botol. Semua botol dibagikan sama banyak kepada <span class='math-expr'>8</span> kelompok. Setiap kelompok mendapat ... botol.",
+    ["20", "15", "18", "12"], 1,
+    ["Hitung seluruh botol::6 × 20 = 120 botol", "Bagi rata ke 8 kelompok::120 ÷ 8 = 15 botol"]],
+  ["Sebuah bilangan adalah faktor dari <span class='math-expr'>54</span> dan juga kelipatan <span class='math-expr'>9</span>. Bilangan itu lebih dari <span class='math-expr'>9</span> dan kurang dari <span class='math-expr'>30</span>. Bilangan tersebut adalah ...",
+    ["12", "24", "36", "18"], 3,
+    ["Daftar faktor 54::1, 2, 3, 6, 9, 18, 27, 54", "Pilih yang kelipatan 9::9, 18, 27, 54", "Terapkan syarat (&gt; 9 dan &lt; 30)::Bilangan yang memenuhi adalah 18"]],
+  ["Pecahan yang menyatakan <span class='math-expr'>1</span> bagian dari <span class='math-expr'>8</span> bagian yang sama besar adalah ...",
+    [F("{8|1}"), F("{1|6}"), F("{1|8}"), F("{8|8}")], 2,
+    ["Pembilang dan penyebut::1 bagian yang dimaksud (pembilang = 1) dari 8 bagian sama besar (penyebut = 8)", "Penulisan pecahan::" + F("{1|8}")]],
+  ["Pecahan yang senilai dengan " + F("{3|4}") + " adalah ...",
+    [F("{3|8}"), F("{6|12}"), F("{9|8}"), F("{6|8}")], 3,
+    ["Kalikan pembilang dan penyebut dengan 2::" + F("{3|4}") + " = " + F("{3 × 2|4 × 2}") + " = " + F("{6|8}")]],
+  ["Pecahan desimal <span class='math-expr'>0,6</span> sama dengan pecahan ...",
+    [F("{6|10}"), F("{6|100}"), F("{60|10}"), F("{1|6}")], 0,
+    ["Nilai tempat persepuluhan::0,6 dibaca enam persepuluh", "Bentuk pecahan::" + F("{6|10}")]],
+  ["Pecahan terbesar di antara " + F("{4|11}") + ", " + F("{9|11}") + ", " + F("{7|11}") + ", dan " + F("{2|11}") + " adalah ...",
+    [F("{4|11}"), F("{9|11}"), F("{7|11}"), F("{2|11}")], 1,
+    ["Penyebut sudah sama (11)::Bandingkan pembilangnya (4, 9, 7, 2)", "Pembilang terbesar::9 → " + F("{9|11}")]],
+  ["Raka membaca " + F("{2|6}") + " bagian komik pada siang hari dan " + F("{3|6}") + " bagian pada malam hari. Bagian komik yang sudah dibaca Raka adalah ...",
+    [F("{1|6}"), F("{5|12}"), F("{5|6}"), F("{6|6}")], 2,
+    ["Penyebut sudah sama (6)::Jumlahkan pembilangnya", "Hitung penjumlahan pecahan::" + F("{2|6}") + " + " + F("{3|6}") + " = " + F("{2 + 3|6}") + " = " + F("{5|6}")]],
+  ["Pita Nisa panjangnya " + F("{7|8}") + " meter. Pita itu dipotong " + F("{3|8}") + " meter. Sisa pita Nisa adalah ... meter.",
+    [F("{10|8}"), F("{4|16}"), F("{3|8}"), F("{4|8}")], 3,
+    ["Penyebut sudah sama (8)::Kurangkan pembilangnya", "Hitung pengurangan pecahan::" + F("{7|8}") + " − " + F("{3|8}") + " = " + F("{7 − 3|8}") + " = " + F("{4|8}") + " meter"]],
+  ["Pecahan desimal <span class='math-expr'>0,85</span> sama dengan ...",
+    ["8,5%", "85%", "0,85%", "850%"], 1,
+    ["Ubah ke pecahan perseratusan::0,85 = " + F("{85|100}"), "Ubah ke persen::" + F("{85|100}") + " = 85%"]],
+  ["Pecahan " + F("{1|4}") + " senilai dengan " + F("{[?]|20}") + ". Bilangan yang tepat untuk mengganti tanda <span class='box-unk'>?</span> adalah ...",
+    ["5", "4", "6", "8"], 0,
+    ["Cari pengali penyebut::4 × 5 = 20", "Kalikan pembilang dengan 5::1 × 5 = 5 → " + F("{5|20}")]],
+  ["Tiga anak menabung. Mira menabung " + F("{3|4}") + " bagian target, Bayu <span class='math-expr'>0,6</span> bagian target, dan Sari <span class='math-expr'>50%</span> bagian target. Anak yang menabung paling banyak adalah ...",
+    ["Bayu", "Sari", "Mira", "Mira dan Bayu sama banyak"], 2,
+    ["Ubah semua ke persen::Mira: " + F("{3|4}") + " = " + F("{75|100}") + " = 75%; Bayu: 0,6 = 60%; Sari: 50%", "Bandingkan persentase::75% &gt; 60% &gt; 50% → Mira"]],
+  ["Perhatikan pola bilangan: <span class='math-expr'>6, 12, 18, 24, ...</span> Bilangan berikutnya adalah ...",
+    ["28", "32", "36", "30"], 3,
+    ["Cari aturan pola::6 → 12 (+6), 12 → 18 (+6), 18 → 24 (+6)", "Hitung suku berikutnya::24 + 6 = 30"]],
+  ["Perhatikan pola gambar berikut!<div class='pattern-box'>★ ▲ ■ ★ ▲ ■ ★ ▲ ■ ...</div>Gambar ke-10 adalah ...",
+    ["★", "▲", "■", "●"], 0,
+    ["Identifikasi unit berulang::Pola berulang tiap 3 gambar (★, ▲, ■)", "Tentukan posisi ke-10::10 = (3 × 3) + 1 → urutan ke-1 dalam blok baru adalah ★"]],
+  ["Banyak halaman buku yang dibaca Aldi setiap hari membentuk pola: hari pertama <span class='math-expr'>8</span> halaman, hari kedua <span class='math-expr'>11</span> halaman, hari ketiga <span class='math-expr'>14</span> halaman, dan seterusnya bertambah <span class='math-expr'>3</span>. Pada hari ke-7, Aldi membaca ... halaman.",
+    ["24", "26", "28", "22"], 1,
+    ["Tuliskan pola hari ke-1 sampai ke-7 (+3 tiap hari)::H1: 8; H2: 11; H3: 14; H4: 17; H5: 20; H6: 23; H7: 26", "Jawaban akhir::26 halaman"]]
+];
+
+const L = "ABCD";
+const TOTAL_SOAL = PG.length;
+const state = {
+  nama: "",
+  kelas: "",
+  pg: Array(PG.length).fill(null),
+  submitted: false,
+  timeLeft: 60 * 60,
+  timerId: null
+};
+
+function renderSteps(st) {
+  return `<ol class="s">${st.map(item => {
+    const idx = item.indexOf("::");
+    const title = idx >= 0 ? item.slice(0, idx) : "Langkah";
+    const body = idx >= 0 ? item.slice(idx + 2) : item;
+    return `<li><b>${F(title)}</b><span class="m">${F(body)}</span></li>`;
+  }).join("")}</ol>`;
+}
+
+function renderExam() {
+  // Render papan nomor soal
+  document.getElementById("numGrid").innerHTML = PG.map((_, i) =>
+    `<button type="button" class="num-btn" id="nav-btn-${i}" data-jump="${i}">${i + 1}</button>`
+  ).join("");
+
+  // Render kartu soal
+  document.getElementById("pg").innerHTML = PG.map(([q, opts, ans, st], i) => `
+    <div class="q" id="card-pg-${i}">
+      <div class="q-head">
+        <span class="no">${i + 1}</span>
+        <div class="q-body">${F(q)}</div>
+      </div>
+      <div class="opts">
+        ${opts.map((t, k) => `
+          <button type="button" class="o" data-pg="${i}" data-k="${k}">
+            <span class="opt-key">${L[k]}</span>
+            <span>${F(t)}</span>
+          </button>
+        `).join("")}
+      </div>
+      <div class="lock-note" id="lock-pg-${i}">🔒 Pembahasan akan terbuka setelah ujian selesai dikumpulkan.</div>
+      <details class="bahas" id="bahas-pg-${i}">
+        <summary>📖 Lihat Pembahasan</summary>
+        ${renderSteps(st)}
+        <div class="ans">Kunci Jawaban: ${L[ans]}. ${F(opts[ans])}</div>
+      </details>
+    </div>
+  `).join("");
+}
+
+function getUnanswered() {
+  const missing = [];
+  state.pg.forEach((v, i) => { if (v === null) missing.push(i + 1); });
+  return missing;
+}
+
+function updateProgress() {
+  const answeredCount = TOTAL_SOAL - getUnanswered().length;
+  document.getElementById("progTxt").textContent = `Terjawab: ${answeredCount} / ${TOTAL_SOAL}`;
+}
+
+function getMotivation(score, nama) {
+  if (score >= 90) {
+    return {
+      title: `🌟 Luar Biasa, ${nama}! Prestasi Istimewa!`,
+      text: "Pemahaman konsep bilangan, pecahan, dan polamu sudah sangat matang. Pertahankan ketelitianmu dan terus berlatih agar makin percaya diri saat UAS nanti!"
+    };
+  }
+  if (score >= 75) {
+    return {
+      title: `👏 Bagus Sekali, ${nama}! Hasil yang Hebat!`,
+      text: "Kamu sudah menguasai sebagian besar materi dengan baik. Yuk, buka kembali pembahasan pada soal yang masih keliru agar nilaimu bisa tembus 100!"
+    };
+  }
+  if (score >= 60) {
+    return {
+      title: `💪 Tetap Semangat, ${nama}! Terus Berlatih!`,
+      text: "Langkahmu sudah bagus! Pelajari kembali langkah-langkah di tombol Pembahasan di bawah ini, lalu coba ulangi latihan agar pemahamanmu semakin kuat."
+    };
+  }
+  return {
+    title: `🚀 Jangan Menyerah, ${nama}! Belajar Itu Bertahap!`,
+    text: "Kesalahan saat latihan adalah cara terbaik untuk belajar. Buka tiap pembahasan di bawah, pahami konsepnya pelan-pelan, dan kamu pasti bisa meraih nilai lebih tinggi!"
+  };
+}
+
+function finishExam(reasonText) {
+  if (state.submitted) return;
+  state.submitted = true;
+  clearInterval(state.timerId);
+
+  let benar = 0;
+  PG.forEach(([, , ansIdx], i) => {
+    const picked = state.pg[i];
+    const isRight = picked === ansIdx;
+    if (isRight) benar++;
+
+    // Tandai tombol pilihan ganda
+    const btns = document.querySelectorAll(`button.o[data-pg="${i}"]`);
+    btns.forEach(b => {
+      b.disabled = true;
+      const k = Number(b.dataset.k);
+      if (k === ansIdx) b.classList.add("ok");
+      else if (k === picked) b.classList.add("no2");
+    });
+
+    // Tandai tombol navigasi nomor
+    const navBtn = document.getElementById(`nav-btn-${i}`);
+    navBtn.classList.remove("done");
+    navBtn.classList.add(isRight ? "right" : "wrong");
+  });
+
+  const salah = TOTAL_SOAL - benar;
+  const nilai = Math.round((benar / TOTAL_SOAL) * 100);
+  const motiv = getMotivation(nilai, state.nama);
+
+  // Tampilkan kartu hasil & motivasi
+  document.getElementById("resNama").textContent = state.nama;
+  document.getElementById("resKelas").textContent = `${state.kelas} • ${reasonText}`;
+  document.getElementById("resBenar").textContent = `✔ Benar: ${benar} soal`;
+  document.getElementById("resSalah").textContent = `✘ Salah: ${salah} soal`;
+  document.getElementById("resNilai").textContent = nilai;
+  document.getElementById("motivTitle").textContent = motiv.title;
+  document.getElementById("motivText").textContent = motiv.text;
+  document.getElementById("resultCard").classList.add("show");
+
+  // Buka semua pembahasan
+  document.querySelectorAll(".lock-note").forEach(el => el.style.display = "none");
+  document.querySelectorAll("details.bahas").forEach(el => el.classList.add("open-allowed"));
+
+  const alertBox = document.getElementById("alertBox");
+  alertBox.className = "alert-box show";
+  alertBox.innerHTML = `✅ <b>Ujian selesai!</b> Klik tombol <b>Lihat Pembahasan</b> pada setiap soal di bawah untuk memeriksa langkah penyelesaiannya.`;
+
+  const btnFinish = document.getElementById("btnFinish");
+  btnFinish.textContent = "✔ Ujian Selesai";
+  btnFinish.disabled = true;
+
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function handleFinishClick() {
+  if (state.submitted) return;
+  const missing = getUnanswered();
+  if (missing.length > 0) {
+    const alertBox = document.getElementById("alertBox");
+    alertBox.className = "alert-box show";
+    alertBox.innerHTML = `⚠️ Masih ada <b>${missing.length} soal</b> yang belum dijawab (Nomor: <b>${missing.join(", ")}</b>). Lengkapi semua jawaban terlebih dahulu sebelum menyelesaikan ujian!`;
+    const firstCard = document.getElementById(`card-pg-${missing[0] - 1}`);
+    if (firstCard) firstCard.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  finishExam("Selesai dikerjakan tepat waktu");
+}
+
+function formatTime(sec) {
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
+function startTimer() {
+  const timerBox = document.getElementById("timerBox");
+  state.timerId = setInterval(() => {
+    if (state.submitted || state.timeLeft <= 0) {
+      clearInterval(state.timerId);
+      if (!state.submitted && state.timeLeft <= 0) {
+        timerBox.textContent = "⏱️ 00:00 (Habis)";
+        finishExam("Waktu pengerjaan 60 menit telah habis");
+      }
+      return;
+    }
+    state.timeLeft -= 1;
+    timerBox.textContent = `⏱️ ${formatTime(state.timeLeft)}`;
+    if (state.timeLeft <= 300) timerBox.classList.add("warn");
+  }, 1000);
+}
+
+// Mulai Ujian setelah mengisi Nama & Kelas
+document.getElementById("btnStart").addEventListener("click", () => {
+  const nama = document.getElementById("inpNama").value.trim();
+  const kelas = document.getElementById("inpKelas").value.trim();
+  const errEl = document.getElementById("errStart");
+
+  if (!nama || !kelas) {
+    errEl.style.display = "block";
+    return;
+  }
+  errEl.style.display = "none";
+  state.nama = nama;
+  state.kelas = kelas;
+
+  document.getElementById("dispNama").textContent = nama;
+  document.getElementById("dispKelas").textContent = kelas;
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("cbtWrap").classList.add("active");
+
+  renderExam();
+  updateProgress();
+  startTimer();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+// Klik pilihan ganda & navigasi nomor
+document.addEventListener("click", e => {
+  const jumpBtn = e.target.closest("button.num-btn[data-jump]");
+  if (jumpBtn) {
+    const idx = Number(jumpBtn.dataset.jump);
+    const targetCard = document.getElementById(`card-pg-${idx}`);
+    if (targetCard) targetCard.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+
+  const btn = e.target.closest("button.o[data-pg]");
+  if (!btn || state.submitted) return;
+  const qIdx = Number(btn.dataset.pg);
+  const optIdx = Number(btn.dataset.k);
+  state.pg[qIdx] = optIdx;
+
+  document.querySelectorAll(`button.o[data-pg="${qIdx}"]`).forEach(b => {
+    b.classList.toggle("sel", Number(b.dataset.k) === optIdx);
+  });
+  document.getElementById(`nav-btn-${qIdx}`).classList.add("done");
+  document.getElementById("alertBox").classList.remove("show");
+  updateProgress();
+});
+
+document.getElementById("btnFinish").addEventListener("click", handleFinishClick);
+</script>
+</body>
+</html>
